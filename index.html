@@ -236,106 +236,95 @@
     }
   </style>
 </head>
-<body class="min-h-screen flex flex-col">
+<body class="min-h-screen flex flex-col lg:flex-row">
 
   <!-- ========================================================================
-       BARRA SUPERIOR (HEADER + SELECTOR DE TEMA + RELOJ RÁPIDO)
+       SIDEBAR IZQUIERDO (NAVEGACIÓN + RELOJ + TEMAS)
        ======================================================================== -->
-  <header class="sticky top-0 z-40 backdrop-blur-md border-b" style="background-color: color-mix(in srgb, var(--bg-surface) 88%, transparent); border-color: var(--border-subtle);">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
-      <!-- Logo y Marca -->
-      <div class="flex items-center gap-3">
-        <div class="w-10 h-10 rounded-xl flex items-center justify-center font-bold text-white shadow-md" style="background: linear-gradient(135deg, var(--accent), var(--accent-hover));">
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M3 17l6-6 4 4 8-8M17 7h4v4" />
-          </svg>
-        </div>
-        <div>
-          <div class="flex items-center gap-2">
-            <h1 class="text-base sm:text-lg font-extrabold tracking-tight">TradeSuite <span style="color: var(--accent-text);">Pro</span></h1>
-            <span class="hidden sm:inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-semibold" style="background-color: var(--accent-soft); color: var(--accent-text); border: 1px solid var(--accent-border);">
-              100% Standalone
-            </span>
+  <aside class="w-full lg:w-64 lg:min-h-screen lg:sticky lg:top-0 lg:self-start z-40 border-b lg:border-b-0 lg:border-r flex flex-col justify-between p-4 gap-4" style="background-color: var(--bg-surface); border-color: var(--border-subtle);">
+    <div class="space-y-5">
+      <!-- Marca -->
+      <div class="flex items-center justify-between lg:justify-start gap-3">
+        <div class="flex items-center gap-2.5">
+          <div class="w-9 h-9 rounded-xl flex items-center justify-center font-bold text-white shadow-md" style="background: linear-gradient(135deg, var(--accent), var(--accent-hover));">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3 17l6-6 4 4 8-8M17 7h4v4" />
+            </svg>
           </div>
-          <p class="text-xs" style="color: var(--text-secondary);">Terminal de Cálculo, Riesgo y Contexto de Mercado</p>
+          <h1 class="text-base font-extrabold tracking-tight">TradeSuite <span style="color: var(--accent-text);">Pro</span></h1>
+        </div>
+
+        <!-- Reloj compacto en móvil -->
+        <div class="flex lg:hidden items-center gap-1.5 px-2.5 py-1 rounded-lg card-elevated text-xs">
+          <span class="w-1.5 h-1.5 rounded-full animate-pulse-soft" style="background-color: var(--success);"></span>
+          <span id="header-clock-mobile" class="font-mono-num font-semibold">--:--:--</span>
         </div>
       </div>
 
-      <!-- Controles Derecha: Mini Reloj + Selector de Tema -->
-      <div class="flex items-center gap-2 sm:gap-3">
-        <!-- Mini Reloj en Header -->
-        <div class="hidden md:flex items-center gap-2 px-3 py-1.5 rounded-xl card-elevated text-xs">
-          <span class="w-2 h-2 rounded-full animate-pulse-soft" style="background-color: var(--success);"></span>
-          <span style="color: var(--text-secondary);">UTC-5 (COL):</span>
-          <span id="header-clock" class="font-mono-num font-semibold">--:--:--</span>
-        </div>
+      <!-- Navegación Principal (2 Secciones) -->
+      <nav class="grid grid-cols-2 lg:grid-cols-1 gap-2">
+        <button onclick="switchSection('tools')" id="nav-tools" class="nav-tab active px-3.5 py-2.5 rounded-xl text-xs sm:text-sm flex items-center gap-2.5 text-left">
+          <svg class="w-4 h-4 flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z"/></svg>
+          <div>
+            <div class="leading-tight">Herramientas</div>
+            <div class="text-[10px] font-normal hidden lg:block" style="color: var(--text-muted);">Calculadora, Sesiones, Checklist</div>
+          </div>
+        </button>
 
-        <!-- Selector de Temas Visuales -->
-        <div class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl card-elevated" title="Cambiar tema visual">
-          <span class="text-xs hidden sm:inline mr-1" style="color: var(--text-secondary);">Tema:</span>
-          <button onclick="setTheme('crimson')" data-theme-btn="crimson" class="theme-dot w-5 h-5 rounded-full border-2 transition-transform hover:scale-110" style="background: linear-gradient(135deg, #13131a 50%, #e11d48 50%); border-color: transparent;" title="Crimson Noir (Rojo y Negro)"></button>
-          <button onclick="setTheme('emerald')" data-theme-btn="emerald" class="theme-dot w-5 h-5 rounded-full border-2 transition-transform hover:scale-110" style="background: linear-gradient(135deg, #111816 50%, #10b981 50%); border-color: transparent;" title="Emerald Desk (Verde Esmeralda)"></button>
-          <button onclick="setTheme('cobalt')" data-theme-btn="cobalt" class="theme-dot w-5 h-5 rounded-full border-2 transition-transform hover:scale-110" style="background: linear-gradient(135deg, #111724 50%, #3b82f6 50%); border-color: transparent;" title="Cobalt Terminal (Azul Cobalto)"></button>
-          <button onclick="setTheme('amber')" data-theme-btn="amber" class="theme-dot w-5 h-5 rounded-full border-2 transition-transform hover:scale-110" style="background: linear-gradient(135deg, #161410 50%, #f59e0b 50%); border-color: transparent;" title="Amber Onyx (Ámbar Dorado)"></button>
-          <button onclick="setTheme('daylight')" data-theme-btn="daylight" class="theme-dot w-5 h-5 rounded-full border-2 transition-transform hover:scale-110" style="background: linear-gradient(135deg, #ffffff 50%, #dc2626 50%); border-color: transparent;" title="Soft Daylight (Modo Claro)"></button>
+        <button onclick="switchSection('info')" id="nav-info" class="nav-tab px-3.5 py-2.5 rounded-xl text-xs sm:text-sm flex items-center gap-2.5 text-left">
+          <svg class="w-4 h-4 flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 20H5a2 2 0 01-2-2V6a2 2 0 012-2h10a2 2 0 012 2v1m2 13a2 2 0 01-2-2V7m2 13a2 2 0 002-2V9a2 2 0 00-2-2h-2m-4-3H9M7 16h6M7 8h6v4H7V8z"/></svg>
+          <div>
+            <div class="leading-tight">Informativa</div>
+            <div class="text-[10px] font-normal hidden lg:block" style="color: var(--text-muted);">Calendario, Diccionario, Velas</div>
+          </div>
+        </button>
+      </nav>
+    </div>
+
+    <!-- Pie del Sidebar: Reloj + Selector de Temas -->
+    <div class="flex lg:flex-col items-center lg:items-stretch justify-between gap-3 pt-2 lg:pt-4 lg:border-t" style="border-color: var(--border-subtle);">
+      <div class="hidden lg:flex items-center justify-between px-3 py-2 rounded-xl card-elevated text-xs">
+        <span class="flex items-center gap-1.5" style="color: var(--text-secondary);">
+          <span class="w-2 h-2 rounded-full animate-pulse-soft" style="background-color: var(--success);"></span>
+          UTC-5
+        </span>
+        <span id="header-clock" class="font-mono-num font-bold">--:--:--</span>
+      </div>
+
+      <div class="flex items-center justify-between px-2.5 py-2 rounded-xl card-elevated" title="Cambiar tema visual">
+        <span class="text-[11px] hidden lg:inline" style="color: var(--text-secondary);">Tema</span>
+        <div class="flex items-center gap-1.5">
+          <button onclick="setTheme('crimson')" data-theme-btn="crimson" class="theme-dot w-4 h-4 rounded-full border-2 transition-transform hover:scale-110" style="background: linear-gradient(135deg, #13131a 50%, #e11d48 50%); border-color: transparent;" title="Crimson Noir"></button>
+          <button onclick="setTheme('emerald')" data-theme-btn="emerald" class="theme-dot w-4 h-4 rounded-full border-2 transition-transform hover:scale-110" style="background: linear-gradient(135deg, #111816 50%, #10b981 50%); border-color: transparent;" title="Emerald Desk"></button>
+          <button onclick="setTheme('cobalt')" data-theme-btn="cobalt" class="theme-dot w-4 h-4 rounded-full border-2 transition-transform hover:scale-110" style="background: linear-gradient(135deg, #111724 50%, #3b82f6 50%); border-color: transparent;" title="Cobalt Terminal"></button>
+          <button onclick="setTheme('amber')" data-theme-btn="amber" class="theme-dot w-4 h-4 rounded-full border-2 transition-transform hover:scale-110" style="background: linear-gradient(135deg, #161410 50%, #f59e0b 50%); border-color: transparent;" title="Amber Onyx"></button>
+          <button onclick="setTheme('daylight')" data-theme-btn="daylight" class="theme-dot w-4 h-4 rounded-full border-2 transition-transform hover:scale-110" style="background: linear-gradient(135deg, #ffffff 50%, #dc2626 50%); border-color: transparent;" title="Soft Daylight"></button>
         </div>
       </div>
     </div>
+  </aside>
 
-    <!-- Navegación Principal por Pestañas -->
-    <nav class="max-w-7xl mx-auto px-4 sm:px-6 pb-3 overflow-x-auto">
-      <div class="flex items-center gap-1.5 min-w-max">
-        <button onclick="switchTab('calc')" id="tab-calc" class="nav-tab active px-3.5 py-2 rounded-xl text-xs sm:text-sm flex items-center gap-2">
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z"/></svg>
-          Calculadora Pips & Riesgo
-        </button>
-
-        <button onclick="switchTab('sessions')" id="tab-sessions" class="nav-tab px-3.5 py-2 rounded-xl text-xs sm:text-sm flex items-center gap-2">
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
-          Sesiones & Killzones
-        </button>
-
-        <button onclick="switchTab('checklist')" id="tab-checklist" class="nav-tab px-3.5 py-2 rounded-xl text-xs sm:text-sm flex items-center gap-2">
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
-          Checklist Pre-Trade
-        </button>
-
-        <button onclick="switchTab('dict')" id="tab-dict" class="nav-tab px-3.5 py-2 rounded-xl text-xs sm:text-sm flex items-center gap-2">
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>
-          Diccionario & Velas
-        </button>
-
-        <button onclick="switchTab('news')" id="tab-news" class="nav-tab px-3.5 py-2 rounded-xl text-xs sm:text-sm flex items-center gap-2">
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 20H5a2 2 0 01-2-2V6a2 2 0 012-2h10a2 2 0 012 2v1m2 13a2 2 0 01-2-2V7m2 13a2 2 0 002-2V9a2 2 0 00-2-2h-2m-4-3H9M7 16h6M7 8h6v4H7V8z"/></svg>
-          Noticias & Calendario
-        </button>
-      </div>
-    </nav>
-  </header>
-
-  <!-- Toast de Notificación (Reemplazo elegante de alert) -->
+  <!-- Toast de Notificación -->
   <div id="toast-banner" class="fixed bottom-5 right-5 z-50 hidden items-center gap-2.5 px-4 py-3 rounded-xl shadow-xl text-sm font-medium transition-all" style="background-color: var(--bg-elevated); border: 1px solid var(--accent-border); color: var(--text-primary);">
     <span class="w-2.5 h-2.5 rounded-full" style="background-color: var(--accent);"></span>
     <span id="toast-message">Copiado al portapapeles</span>
   </div>
 
   <!-- ========================================================================
-       CONTENIDO PRINCIPAL
+       CONTENIDO PRINCIPAL (2 SECCIONES: HERRAMIENTAS E INFORMATIVA)
        ======================================================================== -->
-  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-6">
+  <main class="flex-1 min-w-0 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6">
 
     <!-- ======================================================================
-         PESTANA 1: CALCULADORA DE PIPS, LOTAJE Y GESTIÓN DE RIESGO
+         SECCIÓN 1: HERRAMIENTAS (CALCULADORA + SESIONES/RADAR + CHECKLIST)
          ====================================================================== -->
+    <div id="section-tools" class="space-y-6">
     <section id="section-calc" class="space-y-6">
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+      <div id="calc-interactive-area" class="grid grid-cols-1 lg:grid-cols-12 gap-6">
         <!-- Columna Izquierda: Parámetros de Entrada -->
         <div class="lg:col-span-5 card-surface rounded-2xl p-5 sm:p-6 space-y-5">
           <div class="flex items-center justify-between border-b pb-3" style="border-color: var(--border-subtle);">
-            <div>
-              <h2 class="text-base sm:text-lg font-bold">Parámetros de Posición</h2>
-              <p class="text-xs" style="color: var(--text-secondary);">Calcula tu lotaje exacto antes de abrir orden</p>
-            </div>
+            <h2 class="text-base font-bold">Calculadora Pips & Riesgo</h2>
             <button onclick="resetCalculator()" class="text-xs px-2.5 py-1.5 rounded-lg card-elevated hover:opacity-80" style="color: var(--text-secondary);">
               Restablecer
             </button>
@@ -608,7 +597,7 @@
     <!-- ======================================================================
          PESTANA 2: RELOJ DE SESIONES DE MERCADO (KILLZONES) Y ALERTA DE NOTICIAS
          ====================================================================== -->
-    <section id="section-sessions" class="hidden space-y-6">
+    <section id="section-sessions" class="space-y-6">
       <!-- Panel Superior: Reloj Principal + Zona Prohibida por Noticia Roja -->
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
         <!-- Reloj de Mercado -->
@@ -708,7 +697,7 @@
     <!-- ======================================================================
          PESTANA 3: CHECKLIST PRE-TRADE ("SEMÁFORO DE EJECUCIÓN")
          ====================================================================== -->
-    <section id="section-checklist" class="hidden space-y-6">
+    <section id="section-checklist" class="space-y-6">
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
         <!-- Panel Izquierdo: Semáforo Visual -->
         <div class="lg:col-span-5 card-surface rounded-2xl p-6 flex flex-col items-center justify-between text-center space-y-6">
@@ -777,11 +766,13 @@
         </div>
       </div>
     </section>
+    </div>
 
     <!-- ======================================================================
-         PESTANA 4: DICCIONARIO DE TRADING Y ATLAS VISUAL DE VELAS
+         SECCIÓN 2: INFORMATIVA (CALENDARIO + DICCIONARIO + VELAS + FUENTES)
          ====================================================================== -->
-    <section id="section-dict" class="hidden space-y-6">
+    <div id="section-info" class="hidden space-y-6">
+    <section id="section-news" class="space-y-6">
       <!-- Sub-navegación Diccionario vs Atlas de Velas -->
       <div class="card-surface rounded-2xl p-4 sm:p-5 flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div class="flex items-center gap-2">
@@ -812,16 +803,12 @@
         <!-- Renderizado por JS -->
       </div>
 
-      <!-- Vista B: Atlas Visual de Velas Japonesas -->
-      <div id="dict-candles-view" class="hidden grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-        <!-- Renderizado por JS -->
-      </div>
     </section>
 
     <!-- ======================================================================
-         PESTANA 5: CENTRO DE NOTICIAS, CALENDARIO ECONÓMICO Y FOROS
+         DICCIONARIO DE TRADING Y ATLAS VISUAL DE VELAS
          ====================================================================== -->
-    <section id="section-news" class="hidden space-y-6">
+    <section id="section-dict" class="space-y-6">
       <!-- Calendario Económico Embebido (TradingView) -->
       <div class="card-surface rounded-2xl p-5 sm:p-6 space-y-4">
         <div class="flex flex-wrap items-center justify-between gap-3">
@@ -868,25 +855,12 @@
       </div>
 
       <!-- Directorio Curado de Fuentes de Noticias y Foros -->
-      <div class="space-y-3">
-        <div>
-          <h3 class="text-base sm:text-lg font-bold">Fuentes de Noticias Rápidas y Foros Especializados</h3>
-          <p class="text-xs" style="color: var(--text-secondary);">Accesos directos curados por velocidad de noticia, datos macroeconómicos y comunidad técnica</p>
-        </div>
-
-        <div id="news-sources-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-          <!-- Renderizado por JS -->
-        </div>
+      <div id="dict-candles-view" class="hidden grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+        <!-- Renderizado por JS -->
       </div>
     </section>
+    </div>
   </main>
-
-  <!-- ========================================================================
-       PIE DE PÁGINA
-       ======================================================================== -->
-  <footer class="border-t py-4 px-4 sm:px-6 text-center text-xs" style="border-color: var(--border-subtle); color: var(--text-muted);">
-    TradeSuite Pro — Herramientas de cálculo y análisis para traders disciplinados. Uso educativo y de gestión de riesgo.
-  </footer>
 
   <!-- ========================================================================
        LÓGICA DE LA APLICACIÓN (100% CLIENT-SIDE)
@@ -915,19 +889,19 @@
     }
 
     /* ------------------------------------------------------------------------
-       2. NAVEGACIÓN POR PESTAÑAS Y UTILIDADES
+       2. NAVEGACIÓN POR SIDEBAR (2 SECCIONES) Y UTILIDADES
        ------------------------------------------------------------------------ */
-    function switchTab(tabId) {
-      const tabs = ['calc', 'sessions', 'checklist', 'dict', 'news'];
-      tabs.forEach(t => {
-        const sec = document.getElementById('section-' + t);
-        const btn = document.getElementById('tab-' + t);
-        if (t === tabId) {
-          sec.classList.remove('hidden');
-          btn.classList.add('active');
+    function switchSection(sectionId) {
+      const sections = ['tools', 'info'];
+      sections.forEach(s => {
+        const sec = document.getElementById('section-' + s);
+        const btn = document.getElementById('nav-' + s);
+        if (s === sectionId) {
+          if (sec) sec.classList.remove('hidden');
+          if (btn) btn.classList.add('active');
         } else {
-          sec.classList.add('hidden');
-          btn.classList.remove('active');
+          if (sec) sec.classList.add('hidden');
+          if (btn) btn.classList.remove('active');
         }
       });
     }
@@ -985,20 +959,76 @@
     let currentCalcMode = 'risk'; // 'risk' | 'lot'
     let currentRRMode = '2';
     let currentDirection = 'BUY';
+    let isCalcPaused = false;
+    let lastRateUpdateStr = '--:--';
 
-    async function fetchLiveRates(notify = false) {
+    function pauseCalcAutoUpdate() {
+      if (isCalcPaused) return;
+      isCalcPaused = true;
       const dot = document.getElementById('live-rate-dot');
       const label = document.getElementById('live-rate-label');
-      if (label) label.textContent = 'Cargando...';
+      if (dot) dot.style.backgroundColor = 'var(--warning)';
+      if (label) label.textContent = 'Pausado (editando)';
+    }
+
+    function resumeCalcAutoUpdate() {
+      if (!isCalcPaused) return;
+      isCalcPaused = false;
+      const dot = document.getElementById('live-rate-dot');
+      const label = document.getElementById('live-rate-label');
+      if (dot) dot.style.backgroundColor = 'var(--success)';
+      if (label) label.textContent = lastRateUpdateStr !== '--:--' ? `En vivo (${lastRateUpdateStr})` : 'En vivo';
+    }
+
+    function initCalcPauseListeners() {
+      const calcArea = document.getElementById('calc-interactive-area');
+      if (!calcArea) return;
+
+      const isCalcField = (el) => el && calcArea.contains(el) && (el.tagName === 'INPUT' || el.tagName === 'SELECT');
+
+      calcArea.addEventListener('focusin', (e) => {
+        if (isCalcField(e.target)) pauseCalcAutoUpdate();
+      });
+
+      calcArea.addEventListener('click', (e) => {
+        if (isCalcField(e.target)) pauseCalcAutoUpdate();
+      });
+
+      document.addEventListener('click', (e) => {
+        if (!isCalcField(e.target) && !isCalcField(document.activeElement)) {
+          resumeCalcAutoUpdate();
+        }
+      });
+
+      calcArea.addEventListener('focusout', () => {
+        setTimeout(() => {
+          if (!isCalcField(document.activeElement)) {
+            resumeCalcAutoUpdate();
+          }
+        }, 0);
+      });
+    }
+
+    async function fetchLiveRates(notify = false) {
+      if (isCalcPaused && !notify) return;
+
+      const dot = document.getElementById('live-rate-dot');
+      const label = document.getElementById('live-rate-label');
+      if (label && !isCalcPaused) label.textContent = 'Cargando...';
 
       try {
         let usdMap = null;
-        // Fuente principal: jsDelivr currency-api (CORS *, rápido, incluye XAU)
+        // Fuente principal intradía: Coinbase Exchange Rates (CORS *, sin API key, actualiza continuamente)
         try {
-          const res = await fetch('https://cdn.jsdelivr.net/npm/@fawazahmed0/currency-api@latest/v1/currencies/usd.json', { cache: 'no-store' });
+          const res = await fetch('https://api.coinbase.com/v2/exchange-rates?currency=USD', { cache: 'no-store' });
           if (res.ok) {
             const data = await res.json();
-            if (data && data.usd) usdMap = data.usd;
+            if (data && data.data && data.data.rates) {
+              usdMap = {};
+              Object.keys(data.data.rates).forEach(k => {
+                usdMap[k.toLowerCase()] = parseFloat(data.data.rates[k]);
+              });
+            }
           }
         } catch (_) {}
 
@@ -1014,7 +1044,7 @@
           }
         }
 
-        // Precio spot en tiempo real para Oro (XAU/USD) si está disponible
+        // Precio spot en tiempo real para Oro (XAU/USD)
         let spotGold = null;
         try {
           const goldRes = await fetch('https://api.gold-api.com/price/XAU', { cache: 'no-store' });
@@ -1033,11 +1063,10 @@
         if (usdMap.aud) liveRates.AUDUSD = 1 / usdMap.aud;
         if (usdMap.jpy && usdMap.eur) liveRates.EURJPY = usdMap.jpy / usdMap.eur;
         if (usdMap.jpy && usdMap.gbp) liveRates.GBPJPY = usdMap.jpy / usdMap.gbp;
-        if (spotGold) {
-          liveRates.XAUUSD = spotGold;
-        } else if (usdMap.xau) {
-          liveRates.XAUUSD = 1 / usdMap.xau;
-        }
+        if (spotGold) liveRates.XAUUSD = spotGold;
+
+        // Si el usuario pausó mientras se resolvía la red y no fue actualización manual, no sobrescribir
+        if (isCalcPaused && !notify) return;
 
         const pairKey = document.getElementById('calc-pair').value;
         if (pairKey !== 'CUSTOM' && liveRates[pairKey]) {
@@ -1047,11 +1076,9 @@
           document.getElementById('entry-price').value = rateVal.toFixed(cfg.decimals);
         }
 
+        lastRateUpdateStr = new Date().toTimeString().slice(0, 5);
         if (dot) dot.style.backgroundColor = 'var(--success)';
-        if (label) {
-          const nowStr = new Date().toTimeString().slice(0, 5);
-          label.textContent = `En vivo (${nowStr})`;
-        }
+        if (label) label.textContent = `En vivo (${lastRateUpdateStr})`;
 
         calculateRisk();
         if (notify) showToast('Precios en vivo actualizados');
@@ -1378,9 +1405,13 @@
       const tzVal = document.getElementById('timezone-select').value;
       const offsetHours = tzVal === 'local' ? (-now.getTimezoneOffset() / 60) : parseFloat(tzVal);
 
-      // Hora Colombia fija para el header
+      // Hora Colombia fija para el sidebar (escritorio y móvil)
       const colTime = new Date(now.getTime() + (-5 * 3600000) + (now.getTimezoneOffset() * 60000));
-      document.getElementById('header-clock').textContent = colTime.toTimeString().slice(0, 8);
+      const colStr = colTime.toTimeString().slice(0, 8);
+      const desktopClock = document.getElementById('header-clock');
+      const mobileClock = document.getElementById('header-clock-mobile');
+      if (desktopClock) desktopClock.textContent = colStr;
+      if (mobileClock) mobileClock.textContent = colStr;
 
       // Hora seleccionada para el reloj principal
       const selectedTime = new Date(now.getTime() + (offsetHours * 3600000) + (now.getTimezoneOffset() * 60000));
@@ -1465,7 +1496,7 @@
       localStorage.setItem('tradesuite_cal_pairs', JSON.stringify([pairKey]));
       renderCalendarPairFilters();
       renderTradingViewCalendar();
-      switchTab('news');
+      switchSection('info');
     }
 
     async function loadPairNewsRadar(forceRefresh = false) {
@@ -2161,6 +2192,7 @@
 
     function renderNewsSources() {
       const grid = document.getElementById('news-sources-grid');
+      if (!grid) return;
       grid.innerHTML = NEWS_SOURCES.map(src => `
         <a href="${src.url}" target="_blank" rel="noopener noreferrer" class="card-surface rounded-2xl p-5 flex flex-col justify-between gap-3 hover:translate-y-[-2px] transition-transform">
           <div>
@@ -2194,7 +2226,11 @@
       if (workPairSelect) workPairSelect.value = savedWorkPair;
 
       onPairChange();
+      initCalcPauseListeners();
       fetchLiveRates(false);
+      setInterval(() => {
+        if (!isCalcPaused) fetchLiveRates(false);
+      }, 30000);
       convertFromPips();
       updateSessionsUI();
       setInterval(updateSessionsUI, 1000);
