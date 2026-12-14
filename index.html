@@ -1,0 +1,2210 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="crimson">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TradeSuite Pro — Suite de Herramientas de Trading</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ==========================================================================
+       SISTEMA DE TEMAS VISUALES (CSS CUSTOM PROPERTIES)
+       ========================================================================== */
+    :root,
+    [data-theme="crimson"] {
+      --bg-app: #0b0b0f;
+      --bg-surface: #13131a;
+      --bg-elevated: #1b1b24;
+      --bg-input: #0e0e14;
+      --border-subtle: #282834;
+      --border-strong: #3a3a4a;
+      --text-primary: #f3f4f6;
+      --text-secondary: #9ca3af;
+      --text-muted: #6b7280;
+      --accent: #e11d48;
+      --accent-hover: #be123c;
+      --accent-soft: rgba(225, 29, 72, 0.14);
+      --accent-border: rgba(225, 29, 72, 0.35);
+      --accent-text: #fb7185;
+      --success: #10b981;
+      --success-soft: rgba(16, 185, 129, 0.14);
+      --warning: #f59e0b;
+      --warning-soft: rgba(245, 158, 11, 0.14);
+      --danger: #ef4444;
+      --danger-soft: rgba(239, 68, 68, 0.14);
+      --shadow-card: 0 10px 30px -10px rgba(0, 0, 0, 0.65);
+      --tv-theme: dark;
+    }
+
+    [data-theme="emerald"] {
+      --bg-app: #090d0c;
+      --bg-surface: #111816;
+      --bg-elevated: #18221f;
+      --bg-input: #0c1210;
+      --border-subtle: #23322d;
+      --border-strong: #324740;
+      --text-primary: #f3f4f6;
+      --text-secondary: #9ca3af;
+      --text-muted: #6b7280;
+      --accent: #10b981;
+      --accent-hover: #059669;
+      --accent-soft: rgba(16, 185, 129, 0.14);
+      --accent-border: rgba(16, 185, 129, 0.35);
+      --accent-text: #34d399;
+      --success: #10b981;
+      --success-soft: rgba(16, 185, 129, 0.14);
+      --warning: #f59e0b;
+      --warning-soft: rgba(245, 158, 11, 0.14);
+      --danger: #ef4444;
+      --danger-soft: rgba(239, 68, 68, 0.14);
+      --shadow-card: 0 10px 30px -10px rgba(0, 0, 0, 0.65);
+      --tv-theme: dark;
+    }
+
+    [data-theme="cobalt"] {
+      --bg-app: #0a0d14;
+      --bg-surface: #111724;
+      --bg-elevated: #182032;
+      --bg-input: #0c111b;
+      --border-subtle: #243049;
+      --border-strong: #334366;
+      --text-primary: #f3f4f6;
+      --text-secondary: #94a3b8;
+      --text-muted: #64748b;
+      --accent: #3b82f6;
+      --accent-hover: #2563eb;
+      --accent-soft: rgba(59, 130, 246, 0.15);
+      --accent-border: rgba(59, 130, 246, 0.35);
+      --accent-text: #60a5fa;
+      --success: #10b981;
+      --success-soft: rgba(16, 185, 129, 0.14);
+      --warning: #f59e0b;
+      --warning-soft: rgba(245, 158, 11, 0.14);
+      --danger: #ef4444;
+      --danger-soft: rgba(239, 68, 68, 0.14);
+      --shadow-card: 0 10px 30px -10px rgba(0, 0, 0, 0.65);
+      --tv-theme: dark;
+    }
+
+    [data-theme="amber"] {
+      --bg-app: #0d0c0a;
+      --bg-surface: #161410;
+      --bg-elevated: #201d17;
+      --bg-input: #100e0b;
+      --border-subtle: #302b22;
+      --border-strong: #463f31;
+      --text-primary: #f5f5f4;
+      --text-secondary: #a8a29e;
+      --text-muted: #78716c;
+      --accent: #f59e0b;
+      --accent-hover: #d97706;
+      --accent-soft: rgba(245, 158, 11, 0.15);
+      --accent-border: rgba(245, 158, 11, 0.35);
+      --accent-text: #fbbf24;
+      --success: #10b981;
+      --success-soft: rgba(16, 185, 129, 0.14);
+      --warning: #f59e0b;
+      --warning-soft: rgba(245, 158, 11, 0.14);
+      --danger: #ef4444;
+      --danger-soft: rgba(239, 68, 68, 0.14);
+      --shadow-card: 0 10px 30px -10px rgba(0, 0, 0, 0.65);
+      --tv-theme: dark;
+    }
+
+    [data-theme="daylight"] {
+      --bg-app: #f4f5f8;
+      --bg-surface: #ffffff;
+      --bg-elevated: #f8fafc;
+      --bg-input: #f1f5f9;
+      --border-subtle: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --text-primary: #0f172a;
+      --text-secondary: #475569;
+      --text-muted: #64748b;
+      --accent: #dc2626;
+      --accent-hover: #b91c1c;
+      --accent-soft: rgba(220, 38, 38, 0.09);
+      --accent-border: rgba(220, 38, 38, 0.28);
+      --accent-text: #dc2626;
+      --success: #059669;
+      --success-soft: rgba(5, 150, 105, 0.1);
+      --warning: #d97706;
+      --warning-soft: rgba(217, 119, 6, 0.1);
+      --danger: #dc2626;
+      --danger-soft: rgba(220, 38, 38, 0.1);
+      --shadow-card: 0 8px 24px -6px rgba(15, 23, 42, 0.07);
+      --tv-theme: light;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background-color: var(--bg-app);
+      color: var(--text-primary);
+      margin: 0;
+      transition: background-color 0.25s ease, color 0.25s ease;
+      overflow-x: hidden;
+    }
+
+    .font-mono-num {
+      font-family: 'JetBrains Mono', monospace;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .card-surface {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      box-shadow: var(--shadow-card);
+      transition: background-color 0.25s ease, border-color 0.25s ease;
+    }
+
+    .card-elevated {
+      background-color: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
+    }
+
+    .input-field {
+      background-color: var(--bg-input);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-primary);
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .input-field:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-soft);
+    }
+
+    .btn-accent {
+      background-color: var(--accent);
+      color: #ffffff;
+      transition: background-color 0.2s ease, transform 0.1s ease;
+    }
+
+    .btn-accent:hover {
+      background-color: var(--accent-hover);
+    }
+
+    .btn-accent:active {
+      transform: scale(0.98);
+    }
+
+    .nav-tab {
+      color: var(--text-secondary);
+      border: 1px solid transparent;
+      transition: all 0.2s ease;
+    }
+
+    .nav-tab:hover {
+      color: var(--text-primary);
+      background-color: var(--bg-elevated);
+    }
+
+    .nav-tab.active {
+      background-color: var(--accent-soft);
+      color: var(--accent-text);
+      border-color: var(--accent-border);
+      font-weight: 600;
+    }
+
+    /* Scrollbar sutil */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: var(--bg-app);
+    }
+    ::-webkit-scrollbar-thumb {
+      background: var(--border-strong);
+      border-radius: 9999px;
+    }
+
+    @keyframes pulseSoft {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.45; }
+    }
+    .animate-pulse-soft {
+      animation: pulseSoft 2s infinite;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- ========================================================================
+       BARRA SUPERIOR (HEADER + SELECTOR DE TEMA + RELOJ RÁPIDO)
+       ======================================================================== -->
+  <header class="sticky top-0 z-40 backdrop-blur-md border-b" style="background-color: color-mix(in srgb, var(--bg-surface) 88%, transparent); border-color: var(--border-subtle);">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+      <!-- Logo y Marca -->
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl flex items-center justify-center font-bold text-white shadow-md" style="background: linear-gradient(135deg, var(--accent), var(--accent-hover));">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3 17l6-6 4 4 8-8M17 7h4v4" />
+          </svg>
+        </div>
+        <div>
+          <div class="flex items-center gap-2">
+            <h1 class="text-base sm:text-lg font-extrabold tracking-tight">TradeSuite <span style="color: var(--accent-text);">Pro</span></h1>
+            <span class="hidden sm:inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-semibold" style="background-color: var(--accent-soft); color: var(--accent-text); border: 1px solid var(--accent-border);">
+              100% Standalone
+            </span>
+          </div>
+          <p class="text-xs" style="color: var(--text-secondary);">Terminal de Cálculo, Riesgo y Contexto de Mercado</p>
+        </div>
+      </div>
+
+      <!-- Controles Derecha: Mini Reloj + Selector de Tema -->
+      <div class="flex items-center gap-2 sm:gap-3">
+        <!-- Mini Reloj en Header -->
+        <div class="hidden md:flex items-center gap-2 px-3 py-1.5 rounded-xl card-elevated text-xs">
+          <span class="w-2 h-2 rounded-full animate-pulse-soft" style="background-color: var(--success);"></span>
+          <span style="color: var(--text-secondary);">UTC-5 (COL):</span>
+          <span id="header-clock" class="font-mono-num font-semibold">--:--:--</span>
+        </div>
+
+        <!-- Selector de Temas Visuales -->
+        <div class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl card-elevated" title="Cambiar tema visual">
+          <span class="text-xs hidden sm:inline mr-1" style="color: var(--text-secondary);">Tema:</span>
+          <button onclick="setTheme('crimson')" data-theme-btn="crimson" class="theme-dot w-5 h-5 rounded-full border-2 transition-transform hover:scale-110" style="background: linear-gradient(135deg, #13131a 50%, #e11d48 50%); border-color: transparent;" title="Crimson Noir (Rojo y Negro)"></button>
+          <button onclick="setTheme('emerald')" data-theme-btn="emerald" class="theme-dot w-5 h-5 rounded-full border-2 transition-transform hover:scale-110" style="background: linear-gradient(135deg, #111816 50%, #10b981 50%); border-color: transparent;" title="Emerald Desk (Verde Esmeralda)"></button>
+          <button onclick="setTheme('cobalt')" data-theme-btn="cobalt" class="theme-dot w-5 h-5 rounded-full border-2 transition-transform hover:scale-110" style="background: linear-gradient(135deg, #111724 50%, #3b82f6 50%); border-color: transparent;" title="Cobalt Terminal (Azul Cobalto)"></button>
+          <button onclick="setTheme('amber')" data-theme-btn="amber" class="theme-dot w-5 h-5 rounded-full border-2 transition-transform hover:scale-110" style="background: linear-gradient(135deg, #161410 50%, #f59e0b 50%); border-color: transparent;" title="Amber Onyx (Ámbar Dorado)"></button>
+          <button onclick="setTheme('daylight')" data-theme-btn="daylight" class="theme-dot w-5 h-5 rounded-full border-2 transition-transform hover:scale-110" style="background: linear-gradient(135deg, #ffffff 50%, #dc2626 50%); border-color: transparent;" title="Soft Daylight (Modo Claro)"></button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Navegación Principal por Pestañas -->
+    <nav class="max-w-7xl mx-auto px-4 sm:px-6 pb-3 overflow-x-auto">
+      <div class="flex items-center gap-1.5 min-w-max">
+        <button onclick="switchTab('calc')" id="tab-calc" class="nav-tab active px-3.5 py-2 rounded-xl text-xs sm:text-sm flex items-center gap-2">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z"/></svg>
+          Calculadora Pips & Riesgo
+        </button>
+
+        <button onclick="switchTab('sessions')" id="tab-sessions" class="nav-tab px-3.5 py-2 rounded-xl text-xs sm:text-sm flex items-center gap-2">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+          Sesiones & Killzones
+        </button>
+
+        <button onclick="switchTab('checklist')" id="tab-checklist" class="nav-tab px-3.5 py-2 rounded-xl text-xs sm:text-sm flex items-center gap-2">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+          Checklist Pre-Trade
+        </button>
+
+        <button onclick="switchTab('dict')" id="tab-dict" class="nav-tab px-3.5 py-2 rounded-xl text-xs sm:text-sm flex items-center gap-2">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>
+          Diccionario & Velas
+        </button>
+
+        <button onclick="switchTab('news')" id="tab-news" class="nav-tab px-3.5 py-2 rounded-xl text-xs sm:text-sm flex items-center gap-2">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 20H5a2 2 0 01-2-2V6a2 2 0 012-2h10a2 2 0 012 2v1m2 13a2 2 0 01-2-2V7m2 13a2 2 0 002-2V9a2 2 0 00-2-2h-2m-4-3H9M7 16h6M7 8h6v4H7V8z"/></svg>
+          Noticias & Calendario
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Toast de Notificación (Reemplazo elegante de alert) -->
+  <div id="toast-banner" class="fixed bottom-5 right-5 z-50 hidden items-center gap-2.5 px-4 py-3 rounded-xl shadow-xl text-sm font-medium transition-all" style="background-color: var(--bg-elevated); border: 1px solid var(--accent-border); color: var(--text-primary);">
+    <span class="w-2.5 h-2.5 rounded-full" style="background-color: var(--accent);"></span>
+    <span id="toast-message">Copiado al portapapeles</span>
+  </div>
+
+  <!-- ========================================================================
+       CONTENIDO PRINCIPAL
+       ======================================================================== -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-6">
+
+    <!-- ======================================================================
+         PESTANA 1: CALCULADORA DE PIPS, LOTAJE Y GESTIÓN DE RIESGO
+         ====================================================================== -->
+    <section id="section-calc" class="space-y-6">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <!-- Columna Izquierda: Parámetros de Entrada -->
+        <div class="lg:col-span-5 card-surface rounded-2xl p-5 sm:p-6 space-y-5">
+          <div class="flex items-center justify-between border-b pb-3" style="border-color: var(--border-subtle);">
+            <div>
+              <h2 class="text-base sm:text-lg font-bold">Parámetros de Posición</h2>
+              <p class="text-xs" style="color: var(--text-secondary);">Calcula tu lotaje exacto antes de abrir orden</p>
+            </div>
+            <button onclick="resetCalculator()" class="text-xs px-2.5 py-1.5 rounded-lg card-elevated hover:opacity-80" style="color: var(--text-secondary);">
+              Restablecer
+            </button>
+          </div>
+
+          <!-- Selector de Modo de Calculadora + Estado Precio en Vivo -->
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="grid grid-cols-2 gap-1.5 p-1 rounded-xl card-elevated w-full">
+              <button type="button" id="mode-risk-btn" onclick="setCalcMode('risk')" class="py-2 px-3 rounded-lg text-xs font-bold btn-accent transition-all">
+                Por Riesgo % → Lotaje
+              </button>
+              <button type="button" id="mode-lot-btn" onclick="setCalcMode('lot')" class="py-2 px-3 rounded-lg text-xs font-semibold transition-all" style="color: var(--text-secondary);">
+                Por Lotaje → Valor Pip
+              </button>
+            </div>
+          </div>
+
+          <!-- Selección de Par y Cotización -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-xs font-semibold mb-1.5" style="color: var(--text-secondary);">Par / Instrumento</label>
+              <select id="calc-pair" onchange="onPairChange()" class="input-field w-full rounded-xl px-3 py-2.5 text-sm font-semibold">
+                <option value="USDJPY" selected>USD/JPY (Dólar / Yen)</option>
+                <option value="EURUSD">EUR/USD (Euro / Dólar)</option>
+                <option value="GBPUSD">GBP/USD (Libra / Dólar)</option>
+                <option value="XAUUSD">XAU/USD (Oro / Dólar)</option>
+                <option value="EURJPY">EUR/JPY (Euro / Yen)</option>
+                <option value="GBPJPY">GBP/JPY (Libra / Yen)</option>
+                <option value="USDCAD">USD/CAD (Dólar / CAD)</option>
+                <option value="AUDUSD">AUD/USD (AUD / Dólar)</option>
+                <option value="CUSTOM">Par Personalizado...</option>
+              </select>
+            </div>
+
+            <div>
+              <div class="flex items-center justify-between mb-1.5">
+                <label class="text-xs font-semibold" style="color: var(--text-secondary);">
+                  Precio Ref. <span id="pair-pip-badge" class="font-mono-num text-[11px] px-1.5 py-0.5 rounded ml-1" style="background-color: var(--accent-soft); color: var(--accent-text);">Pip: 0.01</span>
+                </label>
+                <button type="button" onclick="fetchLiveRates(true)" id="btn-refresh-rates" class="text-[11px] px-1.5 py-0.5 rounded card-elevated hover:opacity-80 flex items-center gap-1" style="color: var(--accent-text);" title="Actualizar precios en vivo">
+                  <span id="live-rate-dot" class="w-1.5 h-1.5 rounded-full" style="background-color: var(--warning);"></span>
+                  <span id="live-rate-label">En vivo</span>
+                </button>
+              </div>
+              <input type="number" id="calc-rate" step="any" value="155.00" oninput="calculateRisk()" class="input-field font-mono-num w-full rounded-xl px-3 py-2.5 text-sm" />
+            </div>
+          </div>
+
+          <!-- Campos extra si elige Par Personalizado -->
+          <div id="custom-pair-box" class="hidden grid-cols-2 gap-3 p-3 rounded-xl card-elevated">
+            <div>
+              <label class="block text-[11px] font-medium mb-1" style="color: var(--text-secondary);">Valor 1 Pip (1 Lote en USD)</label>
+              <input type="number" id="custom-pip-value" step="any" value="10" oninput="calculateRisk()" class="input-field font-mono-num w-full rounded-lg px-2.5 py-2 text-xs" />
+            </div>
+            <div>
+              <label class="block text-[11px] font-medium mb-1" style="color: var(--text-secondary);">Tamaño de 1 Pip</label>
+              <input type="number" id="custom-pip-size" step="any" value="0.0001" oninput="onCustomPipSizeChange()" class="input-field font-mono-num w-full rounded-lg px-2.5 py-2 text-xs" />
+            </div>
+          </div>
+
+          <!-- Saldo y Porcentaje de Riesgo / Lotaje Manual -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-xs font-semibold mb-1.5" style="color: var(--text-secondary);">Saldo de Cuenta ($ USD)</label>
+              <input type="number" id="calc-balance" step="any" value="200" min="1" oninput="calculateRisk()" class="input-field font-mono-num w-full rounded-xl px-3 py-2.5 text-sm" />
+            </div>
+
+            <div id="risk-pct-group">
+              <div class="flex items-center justify-between mb-1.5">
+                <label class="text-xs font-semibold" style="color: var(--text-secondary);">Riesgo Máximo (%)</label>
+                <div class="flex gap-1">
+                  <button type="button" onclick="setQuickRisk(1)" class="text-[11px] px-1.5 py-0.5 rounded card-elevated hover:opacity-80">1%</button>
+                  <button type="button" onclick="setQuickRisk(1.5)" class="text-[11px] px-1.5 py-0.5 rounded card-elevated hover:opacity-80">1.5%</button>
+                  <button type="button" onclick="setQuickRisk(2)" class="text-[11px] px-1.5 py-0.5 rounded card-elevated hover:opacity-80">2%</button>
+                </div>
+              </div>
+              <input type="number" id="calc-risk-pct" step="0.1" value="1.5" min="0.1" max="100" oninput="calculateRisk()" class="input-field font-mono-num w-full rounded-xl px-3 py-2.5 text-sm" />
+            </div>
+
+            <div id="manual-lot-group" class="hidden">
+              <div class="flex items-center justify-between mb-1.5">
+                <label class="text-xs font-semibold" style="color: var(--text-secondary);">Lotaje a Operar</label>
+                <div class="flex gap-1">
+                  <button type="button" onclick="setQuickLot(0.01)" class="text-[11px] px-1.5 py-0.5 rounded card-elevated hover:opacity-80">0.01</button>
+                  <button type="button" onclick="setQuickLot(0.05)" class="text-[11px] px-1.5 py-0.5 rounded card-elevated hover:opacity-80">0.05</button>
+                  <button type="button" onclick="setQuickLot(0.10)" class="text-[11px] px-1.5 py-0.5 rounded card-elevated hover:opacity-80">0.10</button>
+                </div>
+              </div>
+              <input type="number" id="calc-manual-lots" step="0.01" value="0.05" min="0.01" oninput="calculateRisk()" class="input-field font-mono-num w-full rounded-xl px-3 py-2.5 text-sm" />
+            </div>
+          </div>
+
+          <!-- Stop Loss en Pips y Comisión -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-xs font-semibold mb-1.5" style="color: var(--text-secondary);">Stop Loss (en Pips)</label>
+              <input type="number" id="calc-sl-pips" step="0.1" value="15" min="0.5" oninput="calculateRisk()" class="input-field font-mono-num w-full rounded-xl px-3 py-2.5 text-sm" />
+            </div>
+
+            <div>
+              <label class="block text-xs font-semibold mb-1.5" style="color: var(--text-secondary);">Comisión / Lote ($ USD)</label>
+              <input type="number" id="calc-comm" step="0.5" value="5" min="0" oninput="calculateRisk()" class="input-field font-mono-num w-full rounded-xl px-3 py-2.5 text-sm" title="Ej. $5 o $7 ida y vuelta en cuentas Raw Spread, $0 en Standard" />
+            </div>
+          </div>
+
+          <!-- Relación Riesgo / Beneficio -->
+          <div>
+            <div class="flex items-center justify-between mb-1.5">
+              <label class="text-xs font-semibold" style="color: var(--text-secondary);">Objetivo Riesgo / Beneficio (R:R)</label>
+              <span id="tp-pips-preview" class="font-mono-num text-xs font-semibold" style="color: var(--success);">TP: 30.0 pips</span>
+            </div>
+            <div class="grid grid-cols-5 gap-1.5">
+              <button type="button" onclick="setRRMode('1.5')" data-rr="1.5" class="rr-btn py-2 rounded-xl text-xs font-mono-num font-semibold card-elevated">1:1.5</button>
+              <button type="button" onclick="setRRMode('2')" data-rr="2" class="rr-btn py-2 rounded-xl text-xs font-mono-num font-semibold btn-accent">1:2</button>
+              <button type="button" onclick="setRRMode('2.5')" data-rr="2.5" class="rr-btn py-2 rounded-xl text-xs font-mono-num font-semibold card-elevated">1:2.5</button>
+              <button type="button" onclick="setRRMode('3')" data-rr="3" class="rr-btn py-2 rounded-xl text-xs font-mono-num font-semibold card-elevated">1:3</button>
+              <button type="button" onclick="setRRMode('custom')" data-rr="custom" class="rr-btn py-2 rounded-xl text-xs font-semibold card-elevated">Pips</button>
+            </div>
+            <div id="custom-tp-box" class="hidden mt-2.5">
+              <label class="block text-[11px] mb-1" style="color: var(--text-secondary);">Take Profit Manual (en Pips)</label>
+              <input type="number" id="calc-tp-pips" step="0.1" value="30" min="0.5" oninput="calculateRisk()" class="input-field font-mono-num w-full rounded-xl px-3 py-2 text-sm" />
+            </div>
+          </div>
+        </div>
+
+        <!-- Columna Derecha: Resultados y Asistente de Niveles -->
+        <div class="lg:col-span-7 space-y-6">
+          <!-- Tarjetas de Resultados Principales -->
+          <div class="card-surface rounded-2xl p-5 sm:p-6 space-y-5">
+            <div class="flex flex-wrap items-center justify-between gap-2 border-b pb-3" style="border-color: var(--border-subtle);">
+              <h2 class="text-base sm:text-lg font-bold">Resultado del Cálculo</h2>
+              <span id="lot-warning-badge" class="hidden text-xs px-2.5 py-1 rounded-full font-semibold" style="background-color: var(--warning-soft); color: var(--warning);">
+                Ajustado a lote mínimo 0.01
+              </span>
+            </div>
+
+            <div class="grid grid-cols-2 sm:grid-cols-3 gap-3.5">
+              <!-- Lotaje Recomendado -->
+              <div class="p-4 rounded-2xl relative overflow-hidden" style="background-color: var(--accent-soft); border: 1px solid var(--accent-border);">
+                <span class="text-xs font-semibold block mb-1" style="color: var(--accent-text);">Lotaje Recomendado</span>
+                <div class="flex items-baseline gap-1.5">
+                  <span id="res-lots" class="font-mono-num text-2xl sm:text-3xl font-extrabold">0.03</span>
+                  <span class="text-xs font-medium" style="color: var(--text-secondary);">lotes</span>
+                </div>
+                <span id="res-units" class="font-mono-num text-[11px] mt-1 block" style="color: var(--text-secondary);">3,000 unidades</span>
+              </div>
+
+              <!-- Riesgo en Dólares -->
+              <div class="p-4 rounded-2xl card-elevated">
+                <span class="text-xs font-medium block mb-1" style="color: var(--text-secondary);">Riesgo Máximo (SL)</span>
+                <div class="font-mono-num text-2xl sm:text-3xl font-bold" style="color: var(--danger);">
+                  -$<span id="res-risk-usd">3.00</span>
+                </div>
+                <span id="res-risk-real-pct" class="font-mono-num text-[11px] mt-1 block" style="color: var(--text-secondary);">1.50% de tu cuenta</span>
+              </div>
+
+              <!-- Ganancia Neta Proyectada -->
+              <div class="p-4 rounded-2xl card-elevated col-span-2 sm:col-span-1">
+                <span class="text-xs font-medium block mb-1" style="color: var(--text-secondary);">Ganancia Neta (TP)</span>
+                <div class="font-mono-num text-2xl sm:text-3xl font-bold" style="color: var(--success);">
+                  +$<span id="res-profit-usd">5.85</span>
+                </div>
+                <span id="res-comm-note" class="font-mono-num text-[11px] mt-1 block" style="color: var(--text-secondary);">Comisión: -$0.15</span>
+              </div>
+            </div>
+
+            <!-- Métricas Secundarias -->
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-1">
+              <div class="p-3 rounded-xl card-elevated">
+                <span class="text-[11px] block" style="color: var(--text-secondary);">Valor Pip (tu lote)</span>
+                <span id="res-pip-val-lot" class="font-mono-num text-sm font-bold">$0.194</span>
+              </div>
+              <div class="p-3 rounded-xl card-elevated">
+                <span class="text-[11px] block" style="color: var(--text-secondary);">Valor Pip (1.00 lote)</span>
+                <span id="res-pip-val-std" class="font-mono-num text-sm font-bold">$6.45</span>
+              </div>
+              <div class="p-3 rounded-xl card-elevated">
+                <span class="text-[11px] block" style="color: var(--text-secondary);">Ratio R:R Real</span>
+                <span id="res-rr-ratio" class="font-mono-num text-sm font-bold">1 : 2.00</span>
+              </div>
+              <div class="p-3 rounded-xl card-elevated">
+                <span class="text-[11px] block" style="color: var(--text-secondary);">Win Rate Mínimo</span>
+                <span id="res-min-winrate" class="font-mono-num text-sm font-bold" style="color: var(--accent-text);">33.3%</span>
+              </div>
+            </div>
+
+            <!-- Barra Visual Riesgo vs Beneficio -->
+            <div class="space-y-2 pt-1">
+              <div class="flex justify-between text-xs font-medium">
+                <span style="color: var(--danger);">Pérdida si toca SL (<span id="bar-sl-pips">15</span> pips)</span>
+                <span style="color: var(--success);">Ganancia si toca TP (<span id="bar-tp-pips">30</span> pips)</span>
+              </div>
+              <div class="w-full h-3 rounded-full overflow-hidden flex" style="background-color: var(--bg-input);">
+                <div id="bar-risk-fill" class="h-full transition-all duration-300" style="width: 33.3%; background-color: var(--danger);"></div>
+                <div id="bar-reward-fill" class="h-full transition-all duration-300" style="width: 66.7%; background-color: var(--success);"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Asistente de Niveles Exactos para MT5 + Conversor Pips/Pipettes -->
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <!-- Generador de Precios SL / TP -->
+            <div class="card-surface rounded-2xl p-5 space-y-4">
+              <div class="flex items-center justify-between">
+                <h3 class="text-sm font-bold">Niveles Exactos para MT5</h3>
+                <div class="flex rounded-lg p-0.5 card-elevated">
+                  <button type="button" id="dir-buy" onclick="setDirection('BUY')" class="px-2.5 py-1 rounded-md text-xs font-bold transition-colors" style="background-color: var(--success); color: #fff;">BUY</button>
+                  <button type="button" id="dir-sell" onclick="setDirection('SELL')" class="px-2.5 py-1 rounded-md text-xs font-bold transition-colors" style="color: var(--text-secondary);">SELL</button>
+                </div>
+              </div>
+
+              <div>
+                <label class="block text-xs mb-1" style="color: var(--text-secondary);">Precio de Entrada</label>
+                <input type="number" id="entry-price" step="any" value="155.000" oninput="calculateLevels()" class="input-field font-mono-num w-full rounded-xl px-3 py-2 text-sm" />
+              </div>
+
+              <div class="space-y-2 pt-1">
+                <div class="flex items-center justify-between p-2.5 rounded-xl card-elevated">
+                  <div>
+                    <span class="text-[11px] block" style="color: var(--danger);">Stop Loss (SL)</span>
+                    <span id="out-sl-price" class="font-mono-num text-sm font-bold">154.850</span>
+                  </div>
+                  <button onclick="copyText('out-sl-price')" class="px-2.5 py-1 rounded-lg text-xs font-medium btn-accent">Copiar</button>
+                </div>
+
+                <div class="flex items-center justify-between p-2.5 rounded-xl card-elevated">
+                  <div>
+                    <span class="text-[11px] block" style="color: var(--success);">Take Profit (TP)</span>
+                    <span id="out-tp-price" class="font-mono-num text-sm font-bold">155.300</span>
+                  </div>
+                  <button onclick="copyText('out-tp-price')" class="px-2.5 py-1 rounded-lg text-xs font-medium btn-accent">Copiar</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Conversor Rápido Pips <-> Puntos / Pipettes -->
+            <div class="card-surface rounded-2xl p-5 space-y-4">
+              <div>
+                <h3 class="text-sm font-bold">Conversor Pips ↔ Puntos (MT5)</h3>
+                <p class="text-xs mt-0.5" style="color: var(--text-secondary);">Evita confundir el 5.º decimal (EUR/USD) o 3.º (USD/JPY)</p>
+              </div>
+
+              <div class="grid grid-cols-2 gap-3">
+                <div>
+                  <label class="block text-xs mb-1" style="color: var(--text-secondary);">Pips Estándar</label>
+                  <input type="number" id="conv-pips" step="any" value="15" oninput="convertFromPips()" class="input-field font-mono-num w-full rounded-xl px-3 py-2 text-sm" />
+                </div>
+                <div>
+                  <label class="block text-xs mb-1" style="color: var(--text-secondary);">Puntos / Pipettes</label>
+                  <input type="number" id="conv-points" step="any" value="150" oninput="convertFromPoints()" class="input-field font-mono-num w-full rounded-xl px-3 py-2 text-sm" />
+                </div>
+              </div>
+
+              <div class="p-3 rounded-xl text-xs space-y-1.5" style="background-color: var(--accent-soft); border: 1px solid var(--accent-border);">
+                <div class="flex justify-between">
+                  <span style="color: var(--text-secondary);">Diferencia en USD/JPY:</span>
+                  <span id="conv-jpy-diff" class="font-mono-num font-bold">0.150 yenes</span>
+                </div>
+                <div class="flex justify-between">
+                  <span style="color: var(--text-secondary);">Diferencia en EUR/USD:</span>
+                  <span id="conv-eur-diff" class="font-mono-num font-bold">0.00150 usd</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         PESTANA 2: RELOJ DE SESIONES DE MERCADO (KILLZONES) Y ALERTA DE NOTICIAS
+         ====================================================================== -->
+    <section id="section-sessions" class="hidden space-y-6">
+      <!-- Panel Superior: Reloj Principal + Zona Prohibida por Noticia Roja -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <!-- Reloj de Mercado -->
+        <div class="lg:col-span-7 card-surface rounded-2xl p-5 sm:p-6 flex flex-col justify-between gap-4">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <h2 class="text-base sm:text-lg font-bold">Sesiones de Liquidez & Killzones</h2>
+              <p class="text-xs" style="color: var(--text-secondary);">Identifica las ventanas con mayor volumen institucional</p>
+            </div>
+            <select id="timezone-select" onchange="updateSessionsUI()" class="input-field rounded-xl px-3 py-2 text-xs font-semibold">
+              <option value="-5" selected>Colombia / Perú / EST (UTC-5)</option>
+              <option value="local">Hora Local del Navegador</option>
+              <option value="-4">Nueva York EDT / Chile (UTC-4)</option>
+              <option value="-3">Argentina / Brasil (UTC-3)</option>
+              <option value="-6">México CDMX (UTC-6)</option>
+              <option value="0">Londres GMT / UTC (UTC+0)</option>
+              <option value="1">Madrid / Europa Central (UTC+1)</option>
+            </select>
+          </div>
+
+          <div class="flex flex-wrap items-baseline justify-between gap-4 py-2">
+            <div>
+              <div id="main-session-clock" class="font-mono-num text-3xl sm:text-4xl font-extrabold tracking-tight">--:--:--</div>
+              <div id="main-session-date" class="text-xs mt-1" style="color: var(--text-secondary);">Cargando fecha...</div>
+            </div>
+            <div id="killzone-banner" class="px-3.5 py-2 rounded-xl text-xs font-semibold flex items-center gap-2" style="background-color: var(--accent-soft); color: var(--accent-text); border: 1px solid var(--accent-border);">
+              <span class="w-2 h-2 rounded-full animate-pulse-soft" style="background-color: var(--accent);"></span>
+              <span id="killzone-text">Analizando liquidez actual...</span>
+            </div>
+          </div>
+
+          <!-- Línea de tiempo de 24 horas -->
+          <div class="space-y-2 pt-2">
+            <div class="flex justify-between text-[11px] font-mono-num" style="color: var(--text-secondary);">
+              <span>00:00</span>
+              <span>06:00</span>
+              <span>12:00</span>
+              <span>18:00</span>
+              <span>23:59</span>
+            </div>
+            <div class="relative w-full h-4 rounded-full overflow-hidden card-elevated">
+              <!-- Solapamiento Londres-NY (13:00 a 17:00 UTC) -->
+              <div id="timeline-overlap-bar" class="absolute top-0 bottom-0 opacity-45" style="background-color: var(--accent);"></div>
+              <!-- Aguja de hora actual -->
+              <div id="timeline-now-marker" class="absolute top-0 bottom-0 w-1 z-10 shadow" style="background-color: var(--text-primary);"></div>
+            </div>
+            <div class="flex flex-wrap items-center justify-between gap-2 text-[11px]" style="color: var(--text-secondary);">
+              <span>Franja resaltada: Solapamiento Londres + Nueva York (Máxima liquidez EUR/USD y USD/JPY)</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Radar de Noticias por Par Seleccionado -->
+        <div class="lg:col-span-5 card-surface rounded-2xl p-5 sm:p-6 flex flex-col justify-between gap-4">
+          <div class="space-y-2.5">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <h3 class="text-base font-bold">Radar de Noticias del Par</h3>
+                <p class="text-xs" style="color: var(--text-secondary);">Elige tu par de trabajo para vigilar si hay noticias hoy</p>
+              </div>
+              <select id="session-work-pair" onchange="onSessionPairChange()" class="input-field rounded-xl px-3 py-1.5 text-xs font-bold">
+                <option value="USDJPY" selected>USD/JPY</option>
+                <option value="EURUSD">EUR/USD</option>
+                <option value="GBPUSD">GBP/USD</option>
+                <option value="XAUUSD">XAU/USD</option>
+                <option value="EURJPY">EUR/JPY</option>
+                <option value="GBPJPY">GBP/JPY</option>
+                <option value="USDCAD">USD/CAD</option>
+                <option value="AUDUSD">AUD/USD</option>
+              </select>
+            </div>
+
+            <div id="pair-news-status-banner" class="p-3 rounded-xl card-elevated flex items-center justify-between gap-2 text-xs">
+              <div class="flex items-center gap-2">
+                <span id="pair-news-dot" class="w-2.5 h-2.5 rounded-full animate-pulse-soft" style="background-color: var(--accent);"></span>
+                <span id="pair-news-summary" class="font-semibold">Consultando calendario para USD y JPY...</span>
+              </div>
+              <button type="button" onclick="loadPairNewsRadar(true)" class="text-[11px] px-2 py-1 rounded-lg card-surface hover:opacity-80" style="color: var(--accent-text);">
+                Actualizar
+              </button>
+            </div>
+          </div>
+
+          <!-- Lista de noticias filtradas o widget compacto -->
+          <div id="pair-news-list" class="space-y-2 max-h-56 overflow-y-auto pr-1">
+            <!-- Renderizado por JS -->
+          </div>
+        </div>
+      </div>
+
+      <!-- Tarjetas de las 4 Sesiones Globales -->
+      <div id="sessions-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <!-- Se renderizan dinámicamente con JS -->
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         PESTANA 3: CHECKLIST PRE-TRADE ("SEMÁFORO DE EJECUCIÓN")
+         ====================================================================== -->
+    <section id="section-checklist" class="hidden space-y-6">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <!-- Panel Izquierdo: Semáforo Visual -->
+        <div class="lg:col-span-5 card-surface rounded-2xl p-6 flex flex-col items-center justify-between text-center space-y-6">
+          <div>
+            <h2 class="text-lg font-bold">Semáforo Pre-Trade</h2>
+            <p class="text-xs mt-1" style="color: var(--text-secondary);">Valida tus reglas objetivas antes de presionar BUY o SELL</p>
+          </div>
+
+          <!-- Luces del Semáforo -->
+          <div class="p-5 rounded-3xl card-elevated flex flex-col items-center gap-4 w-40">
+            <div id="light-red" class="w-16 h-16 rounded-full transition-all duration-300 flex items-center justify-center font-bold text-xs" style="background-color: var(--danger); box-shadow: 0 0 28px rgba(239,68,68,0.65); color: #fff;">
+              ALTO
+            </div>
+            <div id="light-amber" class="w-16 h-16 rounded-full transition-all duration-300 opacity-25 flex items-center justify-center font-bold text-xs" style="background-color: var(--warning); color: #000;">
+              ESPERA
+            </div>
+            <div id="light-green" class="w-16 h-16 rounded-full transition-all duration-300 opacity-25 flex items-center justify-center font-bold text-xs" style="background-color: var(--success); color: #fff;">
+              LISTO
+            </div>
+          </div>
+
+          <!-- Veredicto Dinámico -->
+          <div id="traffic-verdict-box" class="w-full p-4 rounded-2xl transition-all" style="background-color: var(--danger-soft); border: 1px solid rgba(239,68,68,0.35);">
+            <div id="traffic-verdict-title" class="text-sm font-extrabold uppercase tracking-wide" style="color: var(--danger);">
+              NO OPERAR TODAVÍA
+            </div>
+            <p id="traffic-verdict-desc" class="text-xs mt-1" style="color: var(--text-secondary);">
+              Completa las verificaciones obligatorias antes de arriesgar capital.
+            </p>
+          </div>
+
+          <button onclick="resetChecklist()" class="w-full py-2.5 rounded-xl text-xs font-semibold card-elevated hover:opacity-80">
+            Reiniciar Checklist para Nueva Operación
+          </button>
+        </div>
+
+        <!-- Panel Derecho: Reglas de Verificación -->
+        <div class="lg:col-span-7 card-surface rounded-2xl p-5 sm:p-6 space-y-5">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b pb-3" style="border-color: var(--border-subtle);">
+            <div>
+              <h3 class="text-base font-bold">Protocolo de Disciplina</h3>
+              <p class="text-xs" style="color: var(--text-secondary);">Edita, elimina o agrega reglas según tu estrategia</p>
+            </div>
+            <div class="flex items-center gap-2">
+              <button type="button" onclick="restoreDefaultRules()" class="text-[11px] px-2.5 py-1 rounded-lg card-elevated hover:opacity-80" style="color: var(--text-secondary);" title="Volver a las 3 reglas iniciales">
+                Restaurar base
+              </button>
+              <span id="checklist-counter" class="font-mono-num text-xs font-bold px-3 py-1 rounded-full" style="background-color: var(--accent-soft); color: var(--accent-text);">
+                0 / 3 cumplidas
+              </span>
+            </div>
+          </div>
+
+          <!-- Lista de Checks -->
+          <div id="checklist-items" class="space-y-2.5">
+            <!-- Renderizado por JS -->
+          </div>
+
+          <!-- Agregar Regla Personalizada -->
+          <form onsubmit="addCustomRule(event)" class="pt-3 border-t flex gap-2" style="border-color: var(--border-subtle);">
+            <input type="text" id="new-rule-input" placeholder="Añadir regla personal (ej. Esperar cierre de vela M15)..." class="input-field flex-1 rounded-xl px-3.5 py-2.5 text-xs sm:text-sm" />
+            <button type="submit" class="btn-accent px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap">
+              + Añadir Regla
+            </button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         PESTANA 4: DICCIONARIO DE TRADING Y ATLAS VISUAL DE VELAS
+         ====================================================================== -->
+    <section id="section-dict" class="hidden space-y-6">
+      <!-- Sub-navegación Diccionario vs Atlas de Velas -->
+      <div class="card-surface rounded-2xl p-4 sm:p-5 flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div class="flex items-center gap-2">
+          <button onclick="switchDictSubtab('terms')" id="subtab-terms" class="btn-accent px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold">
+            Diccionario & Siglas (<span id="dict-count-badge">0</span>)
+          </button>
+          <button onclick="switchDictSubtab('candles')" id="subtab-candles" class="card-elevated px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold">
+            Atlas Visual de Velas
+          </button>
+        </div>
+
+        <!-- Buscador -->
+        <div id="dict-search-wrapper" class="flex flex-col sm:flex-row gap-2 flex-1 max-w-xl">
+          <input type="text" id="dict-search" oninput="renderDictionary()" placeholder="Buscar término o sigla (ej. Pip, BOS, FOMC, Liquidity, EMA)..." class="input-field flex-1 rounded-xl px-3.5 py-2 text-xs sm:text-sm" />
+          <select id="dict-category" onchange="renderDictionary()" class="input-field rounded-xl px-3 py-2 text-xs sm:text-sm font-medium">
+            <option value="ALL">Todas las categorías</option>
+            <option value="Básicos & Forex">Básicos & Forex</option>
+            <option value="Estructura & Liquidez">Estructura & Liquidez</option>
+            <option value="Indicadores">Indicadores</option>
+            <option value="Macro & Noticias">Macro & Noticias</option>
+            <option value="Gestión & Métricas">Gestión & Métricas</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Vista A: Tarjetas del Diccionario -->
+      <div id="dict-terms-view" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+        <!-- Renderizado por JS -->
+      </div>
+
+      <!-- Vista B: Atlas Visual de Velas Japonesas -->
+      <div id="dict-candles-view" class="hidden grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+        <!-- Renderizado por JS -->
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         PESTANA 5: CENTRO DE NOTICIAS, CALENDARIO ECONÓMICO Y FOROS
+         ====================================================================== -->
+    <section id="section-news" class="hidden space-y-6">
+      <!-- Calendario Económico Embebido (TradingView) -->
+      <div class="card-surface rounded-2xl p-5 sm:p-6 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h2 class="text-base sm:text-lg font-bold">Calendario Económico en Tiempo Real</h2>
+            <p class="text-xs" style="color: var(--text-secondary);">Selecciona los pares que operas para filtrar y descartar el resto de divisas</p>
+          </div>
+          <div class="flex items-center gap-2">
+            <a href="https://www.forexfactory.com/calendar" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-xl text-xs font-semibold card-elevated hover:opacity-80">
+              Abrir Forex Factory ↗
+            </a>
+            <a href="https://es.investing.com/economic-calendar/" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-xl text-xs font-semibold btn-accent">
+              Abrir Investing ↗
+            </a>
+          </div>
+        </div>
+
+        <!-- Filtro Multi-Selección por Pares e Impacto -->
+        <div class="p-3.5 rounded-xl card-elevated space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="text-xs font-semibold" style="color: var(--text-secondary);">
+              Filtrar calendario por pares: <span id="cal-active-countries" class="font-mono-num" style="color: var(--accent-text);">USD, EUR, JPY</span>
+            </span>
+            <div class="flex items-center gap-2">
+              <button type="button" onclick="toggleAllCalendarPairs(true)" class="text-[11px] px-2 py-1 rounded-lg card-surface hover:opacity-80">Todos</button>
+              <button type="button" onclick="toggleAllCalendarPairs(false)" class="text-[11px] px-2 py-1 rounded-lg card-surface hover:opacity-80">Limpiar</button>
+              <select id="cal-importance-filter" onchange="renderTradingViewCalendar()" class="input-field rounded-lg px-2 py-1 text-[11px] font-semibold">
+                <option value="0,1">Alto + Medio Impacto</option>
+                <option value="1">Solo Alto Impacto</option>
+                <option value="-1,0,1">Todos los Impactos</option>
+              </select>
+            </div>
+          </div>
+
+          <div id="cal-pair-filters" class="flex flex-wrap gap-2">
+            <!-- Botones de pares renderizados por JS -->
+          </div>
+        </div>
+
+        <!-- Contenedor del Widget TradingView -->
+        <div id="tv-calendar-container" class="w-full rounded-xl overflow-hidden border" style="height: 460px; border-color: var(--border-subtle); background-color: var(--bg-input);">
+          <!-- Se inyecta dinámicamente para adaptarse al tema claro/oscuro -->
+        </div>
+      </div>
+
+      <!-- Directorio Curado de Fuentes de Noticias y Foros -->
+      <div class="space-y-3">
+        <div>
+          <h3 class="text-base sm:text-lg font-bold">Fuentes de Noticias Rápidas y Foros Especializados</h3>
+          <p class="text-xs" style="color: var(--text-secondary);">Accesos directos curados por velocidad de noticia, datos macroeconómicos y comunidad técnica</p>
+        </div>
+
+        <div id="news-sources-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <!-- Renderizado por JS -->
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ========================================================================
+       PIE DE PÁGINA
+       ======================================================================== -->
+  <footer class="border-t py-4 px-4 sm:px-6 text-center text-xs" style="border-color: var(--border-subtle); color: var(--text-muted);">
+    TradeSuite Pro — Herramientas de cálculo y análisis para traders disciplinados. Uso educativo y de gestión de riesgo.
+  </footer>
+
+  <!-- ========================================================================
+       LÓGICA DE LA APLICACIÓN (100% CLIENT-SIDE)
+       ======================================================================== -->
+  <script>
+    /* ------------------------------------------------------------------------
+       1. GESTIÓN DE TEMAS VISUALES
+       ------------------------------------------------------------------------ */
+    function setTheme(themeName) {
+      document.documentElement.setAttribute('data-theme', themeName);
+      localStorage.setItem('tradesuite_theme', themeName);
+
+      // Resaltar botón de tema activo
+      document.querySelectorAll('.theme-dot').forEach(btn => {
+        if (btn.getAttribute('data-theme-btn') === themeName) {
+          btn.style.borderColor = 'var(--text-primary)';
+          btn.style.transform = 'scale(1.18)';
+        } else {
+          btn.style.borderColor = 'transparent';
+          btn.style.transform = 'scale(1)';
+        }
+      });
+
+      // Recargar calendario de TradingView para sincronizar modo claro/oscuro
+      renderTradingViewCalendar();
+    }
+
+    /* ------------------------------------------------------------------------
+       2. NAVEGACIÓN POR PESTAÑAS Y UTILIDADES
+       ------------------------------------------------------------------------ */
+    function switchTab(tabId) {
+      const tabs = ['calc', 'sessions', 'checklist', 'dict', 'news'];
+      tabs.forEach(t => {
+        const sec = document.getElementById('section-' + t);
+        const btn = document.getElementById('tab-' + t);
+        if (t === tabId) {
+          sec.classList.remove('hidden');
+          btn.classList.add('active');
+        } else {
+          sec.classList.add('hidden');
+          btn.classList.remove('active');
+        }
+      });
+    }
+
+    function showToast(msg) {
+      const banner = document.getElementById('toast-banner');
+      const text = document.getElementById('toast-message');
+      text.textContent = msg;
+      banner.classList.remove('hidden');
+      banner.classList.add('flex');
+      clearTimeout(window._toastTimeout);
+      window._toastTimeout = setTimeout(() => {
+        banner.classList.add('hidden');
+        banner.classList.remove('flex');
+      }, 2400);
+    }
+
+    function copyText(elementId) {
+      const val = document.getElementById(elementId).textContent.trim();
+      const tempInput = document.createElement('input');
+      tempInput.value = val;
+      document.body.appendChild(tempInput);
+      tempInput.select();
+      document.execCommand('copy');
+      document.body.removeChild(tempInput);
+      showToast('Nivel copiado: ' + val);
+    }
+
+    /* ------------------------------------------------------------------------
+       3. MÓDULO 1: CALCULADORA DE PIPS, LOTAJE Y PRECIOS EN VIVO
+       ------------------------------------------------------------------------ */
+    const PAIRS_CONFIG = {
+      USDJPY: { name: 'USD/JPY', pipSize: 0.01, decimals: 3, defaultRate: 155.00, quoteType: 'JPY', currencies: ['USD', 'JPY'], tvCountries: ['us', 'jp'] },
+      EURUSD: { name: 'EUR/USD', pipSize: 0.0001, decimals: 5, defaultRate: 1.0850, quoteType: 'USD_QUOTE', currencies: ['EUR', 'USD'], tvCountries: ['eu', 'us'] },
+      GBPUSD: { name: 'GBP/USD', pipSize: 0.0001, decimals: 5, defaultRate: 1.2700, quoteType: 'USD_QUOTE', currencies: ['GBP', 'USD'], tvCountries: ['gb', 'us'] },
+      XAUUSD: { name: 'XAU/USD', pipSize: 0.10, decimals: 2, defaultRate: 2650.00, quoteType: 'GOLD', currencies: ['USD'], tvCountries: ['us'] },
+      EURJPY: { name: 'EUR/JPY', pipSize: 0.01, decimals: 3, defaultRate: 168.00, quoteType: 'JPY', currencies: ['EUR', 'JPY'], tvCountries: ['eu', 'jp'] },
+      GBPJPY: { name: 'GBP/JPY', pipSize: 0.01, decimals: 3, defaultRate: 196.50, quoteType: 'JPY', currencies: ['GBP', 'JPY'], tvCountries: ['gb', 'jp'] },
+      USDCAD: { name: 'USD/CAD', pipSize: 0.0001, decimals: 5, defaultRate: 1.3800, quoteType: 'USD_BASE', currencies: ['USD', 'CAD'], tvCountries: ['us', 'ca'] },
+      AUDUSD: { name: 'AUD/USD', pipSize: 0.0001, decimals: 5, defaultRate: 0.6500, quoteType: 'USD_QUOTE', currencies: ['AUD', 'USD'], tvCountries: ['au', 'us'] },
+      CUSTOM: { name: 'CUSTOM', pipSize: 0.0001, decimals: 5, defaultRate: 1.0000, quoteType: 'CUSTOM', currencies: [], tvCountries: [] }
+    };
+
+    const liveRates = {
+      USDJPY: 155.00,
+      EURUSD: 1.0850,
+      GBPUSD: 1.2700,
+      XAUUSD: 2650.00,
+      EURJPY: 168.00,
+      GBPJPY: 196.50,
+      USDCAD: 1.3800,
+      AUDUSD: 0.6500
+    };
+
+    let currentCalcMode = 'risk'; // 'risk' | 'lot'
+    let currentRRMode = '2';
+    let currentDirection = 'BUY';
+
+    async function fetchLiveRates(notify = false) {
+      const dot = document.getElementById('live-rate-dot');
+      const label = document.getElementById('live-rate-label');
+      if (label) label.textContent = 'Cargando...';
+
+      try {
+        let usdMap = null;
+        // Fuente principal: jsDelivr currency-api (CORS *, rápido, incluye XAU)
+        try {
+          const res = await fetch('https://cdn.jsdelivr.net/npm/@fawazahmed0/currency-api@latest/v1/currencies/usd.json', { cache: 'no-store' });
+          if (res.ok) {
+            const data = await res.json();
+            if (data && data.usd) usdMap = data.usd;
+          }
+        } catch (_) {}
+
+        // Fallback Forex: open.er-api.com
+        if (!usdMap) {
+          const res2 = await fetch('https://open.er-api.com/v6/latest/USD', { cache: 'no-store' });
+          if (res2.ok) {
+            const data2 = await res2.json();
+            if (data2 && data2.rates) {
+              usdMap = {};
+              Object.keys(data2.rates).forEach(k => { usdMap[k.toLowerCase()] = data2.rates[k]; });
+            }
+          }
+        }
+
+        // Precio spot en tiempo real para Oro (XAU/USD) si está disponible
+        let spotGold = null;
+        try {
+          const goldRes = await fetch('https://api.gold-api.com/price/XAU', { cache: 'no-store' });
+          if (goldRes.ok) {
+            const goldData = await goldRes.json();
+            if (goldData && goldData.price) spotGold = parseFloat(goldData.price);
+          }
+        } catch (_) {}
+
+        if (!usdMap) throw new Error('Sin respuesta de APIs de precios');
+
+        if (usdMap.jpy) liveRates.USDJPY = usdMap.jpy;
+        if (usdMap.eur) liveRates.EURUSD = 1 / usdMap.eur;
+        if (usdMap.gbp) liveRates.GBPUSD = 1 / usdMap.gbp;
+        if (usdMap.cad) liveRates.USDCAD = usdMap.cad;
+        if (usdMap.aud) liveRates.AUDUSD = 1 / usdMap.aud;
+        if (usdMap.jpy && usdMap.eur) liveRates.EURJPY = usdMap.jpy / usdMap.eur;
+        if (usdMap.jpy && usdMap.gbp) liveRates.GBPJPY = usdMap.jpy / usdMap.gbp;
+        if (spotGold) {
+          liveRates.XAUUSD = spotGold;
+        } else if (usdMap.xau) {
+          liveRates.XAUUSD = 1 / usdMap.xau;
+        }
+
+        const pairKey = document.getElementById('calc-pair').value;
+        if (pairKey !== 'CUSTOM' && liveRates[pairKey]) {
+          const cfg = PAIRS_CONFIG[pairKey];
+          const rateVal = liveRates[pairKey];
+          document.getElementById('calc-rate').value = rateVal.toFixed(cfg.decimals);
+          document.getElementById('entry-price').value = rateVal.toFixed(cfg.decimals);
+        }
+
+        if (dot) dot.style.backgroundColor = 'var(--success)';
+        if (label) {
+          const nowStr = new Date().toTimeString().slice(0, 5);
+          label.textContent = `En vivo (${nowStr})`;
+        }
+
+        calculateRisk();
+        if (notify) showToast('Precios en vivo actualizados');
+      } catch (err) {
+        if (dot) dot.style.backgroundColor = 'var(--warning)';
+        if (label) label.textContent = 'Modo Ref.';
+        if (notify) showToast('Sin conexión: usando precios de referencia');
+      }
+    }
+
+    function setCalcMode(mode) {
+      currentCalcMode = mode;
+      const riskBtn = document.getElementById('mode-risk-btn');
+      const lotBtn = document.getElementById('mode-lot-btn');
+      const riskGroup = document.getElementById('risk-pct-group');
+      const lotGroup = document.getElementById('manual-lot-group');
+
+      if (mode === 'risk') {
+        riskBtn.className = 'py-2 px-3 rounded-lg text-xs font-bold btn-accent transition-all';
+        lotBtn.className = 'py-2 px-3 rounded-lg text-xs font-semibold transition-all';
+        lotBtn.style.color = 'var(--text-secondary)';
+        riskGroup.classList.remove('hidden');
+        lotGroup.classList.add('hidden');
+      } else {
+        lotBtn.className = 'py-2 px-3 rounded-lg text-xs font-bold btn-accent transition-all';
+        riskBtn.className = 'py-2 px-3 rounded-lg text-xs font-semibold transition-all';
+        riskBtn.style.color = 'var(--text-secondary)';
+        lotGroup.classList.remove('hidden');
+        riskGroup.classList.add('hidden');
+      }
+      calculateRisk();
+    }
+
+    function setQuickLot(lot) {
+      document.getElementById('calc-manual-lots').value = lot;
+      calculateRisk();
+    }
+
+    function onCustomPipSizeChange() {
+      const customSize = parseFloat(document.getElementById('custom-pip-size').value) || 0.0001;
+      document.getElementById('pair-pip-badge').textContent = 'Pip: ' + customSize;
+      calculateRisk();
+    }
+
+    function onPairChange() {
+      const pairKey = document.getElementById('calc-pair').value;
+      const cfg = PAIRS_CONFIG[pairKey];
+      const customBox = document.getElementById('custom-pair-box');
+
+      if (pairKey === 'CUSTOM') {
+        customBox.classList.remove('hidden');
+        customBox.classList.add('grid');
+        const customSize = parseFloat(document.getElementById('custom-pip-size').value) || cfg.pipSize;
+        document.getElementById('pair-pip-badge').textContent = 'Pip: ' + customSize;
+        document.getElementById('calc-rate').value = cfg.defaultRate;
+        document.getElementById('entry-price').value = cfg.defaultRate.toFixed(cfg.decimals);
+      } else {
+        customBox.classList.add('hidden');
+        customBox.classList.remove('grid');
+        const activeRate = liveRates[pairKey] || cfg.defaultRate;
+        document.getElementById('calc-rate').value = activeRate.toFixed(cfg.decimals);
+        document.getElementById('entry-price').value = activeRate.toFixed(cfg.decimals);
+        document.getElementById('pair-pip-badge').textContent = 'Pip: ' + cfg.pipSize;
+      }
+
+      calculateRisk();
+    }
+
+    function setQuickRisk(pct) {
+      document.getElementById('calc-risk-pct').value = pct;
+      calculateRisk();
+    }
+
+    function setRRMode(mode) {
+      currentRRMode = mode;
+      document.querySelectorAll('.rr-btn').forEach(btn => {
+        if (btn.getAttribute('data-rr') === mode) {
+          btn.classList.remove('card-elevated');
+          btn.classList.add('btn-accent');
+        } else {
+          btn.classList.add('card-elevated');
+          btn.classList.remove('btn-accent');
+        }
+      });
+
+      const customTpBox = document.getElementById('custom-tp-box');
+      if (mode === 'custom') {
+        customTpBox.classList.remove('hidden');
+      } else {
+        customTpBox.classList.add('hidden');
+      }
+      calculateRisk();
+    }
+
+    function setDirection(dir) {
+      currentDirection = dir;
+      const buyBtn = document.getElementById('dir-buy');
+      const sellBtn = document.getElementById('dir-sell');
+      if (dir === 'BUY') {
+        buyBtn.style.backgroundColor = 'var(--success)';
+        buyBtn.style.color = '#fff';
+        sellBtn.style.backgroundColor = 'transparent';
+        sellBtn.style.color = 'var(--text-secondary)';
+      } else {
+        sellBtn.style.backgroundColor = 'var(--danger)';
+        sellBtn.style.color = '#fff';
+        buyBtn.style.backgroundColor = 'transparent';
+        buyBtn.style.color = 'var(--text-secondary)';
+      }
+      calculateLevels();
+    }
+
+    function getStandardPipValueUSD(pairKey, rate) {
+      const cfg = PAIRS_CONFIG[pairKey];
+      if (!rate || rate <= 0) rate = liveRates[pairKey] || cfg.defaultRate;
+
+      // Valor de 1 pip para 1.00 lote estándar (100,000 unidades o 100 oz en Oro)
+      switch (cfg.quoteType) {
+        case 'USD_QUOTE':
+        case 'GOLD':
+          return 10.0; // $10 por pip en 1 lote estándar
+        case 'JPY':
+          // Para USD/JPY usa la tasa directa; para cruces JPY (EUR/JPY, GBP/JPY) usa la tasa USD/JPY en vivo
+          return 1000.0 / (pairKey === 'USDJPY' ? rate : (liveRates.USDJPY || PAIRS_CONFIG.USDJPY.defaultRate));
+        case 'USD_BASE':
+          return 10.0 / rate;
+        case 'CUSTOM':
+          return parseFloat(document.getElementById('custom-pip-value').value) || 10.0;
+        default:
+          return 10.0;
+      }
+    }
+
+    function calculateRisk() {
+      const pairKey = document.getElementById('calc-pair').value;
+      const balance = Math.max(0, parseFloat(document.getElementById('calc-balance').value) || 0);
+      const riskPct = Math.max(0, parseFloat(document.getElementById('calc-risk-pct').value) || 0);
+      const slPips = Math.max(0.1, parseFloat(document.getElementById('calc-sl-pips').value) || 0.1);
+      const commPerLot = Math.max(0, parseFloat(document.getElementById('calc-comm').value) || 0);
+      const rate = parseFloat(document.getElementById('calc-rate').value) || liveRates[pairKey] || PAIRS_CONFIG[pairKey].defaultRate;
+
+      let tpPips = slPips * 2;
+      if (currentRRMode === 'custom') {
+        tpPips = Math.max(0.1, parseFloat(document.getElementById('calc-tp-pips').value) || 0.1);
+      } else {
+        tpPips = slPips * parseFloat(currentRRMode);
+      }
+
+      document.getElementById('tp-pips-preview').textContent = `TP: ${tpPips.toFixed(1)} pips`;
+
+      const stdPipVal = getStandardPipValueUSD(pairKey, rate);
+      const warningBadge = document.getElementById('lot-warning-badge');
+      let lots = 0.01;
+
+      if (currentCalcMode === 'risk') {
+        const targetRiskUSD = balance * (riskPct / 100);
+        const costPerLotAtSL = (slPips * stdPipVal) + commPerLot;
+        const rawLots = costPerLotAtSL > 0 ? (targetRiskUSD / costPerLotAtSL) : 0.01;
+        lots = Math.floor(rawLots * 100) / 100;
+
+        if (lots < 0.01) {
+          lots = 0.01;
+          warningBadge.classList.remove('hidden');
+        } else {
+          warningBadge.classList.add('hidden');
+        }
+      } else {
+        lots = Math.max(0.01, parseFloat(document.getElementById('calc-manual-lots').value) || 0.01);
+        warningBadge.classList.add('hidden');
+      }
+
+      const pipValForLot = stdPipVal * lots;
+      const totalCommission = commPerLot * lots;
+      const actualRiskUSD = (slPips * pipValForLot) + totalCommission;
+      const actualRiskPct = balance > 0 ? (actualRiskUSD / balance) * 100 : 0;
+      const grossProfitUSD = tpPips * pipValForLot;
+      const netProfitUSD = grossProfitUSD - totalCommission;
+      const rrRatio = tpPips / slPips;
+      const minWinRate = (1 / (1 + rrRatio)) * 100;
+
+      // Actualizar DOM
+      document.getElementById('res-lots').textContent = lots.toFixed(2);
+      const unitLabel = pairKey === 'XAUUSD' ? `${Math.round(lots * 100)} oz` : `${Math.round(lots * 100000).toLocaleString('es-CO')} unidades`;
+      document.getElementById('res-units').textContent = unitLabel;
+
+      document.getElementById('res-risk-usd').textContent = actualRiskUSD.toFixed(2);
+      document.getElementById('res-risk-real-pct').textContent = `${actualRiskPct.toFixed(2)}% de tu cuenta`;
+      document.getElementById('res-profit-usd').textContent = netProfitUSD.toFixed(2);
+      document.getElementById('res-comm-note').textContent = `Comisión: -$${totalCommission.toFixed(2)}`;
+
+      document.getElementById('res-pip-val-lot').textContent = `$${pipValForLot.toFixed(3)}`;
+      document.getElementById('res-pip-val-std').textContent = `$${stdPipVal.toFixed(2)}`;
+      document.getElementById('res-rr-ratio').textContent = `1 : ${rrRatio.toFixed(2)}`;
+      document.getElementById('res-min-winrate').textContent = `${minWinRate.toFixed(1)}%`;
+
+      // Barra visual R:R
+      document.getElementById('bar-sl-pips').textContent = slPips.toFixed(1);
+      document.getElementById('bar-tp-pips').textContent = tpPips.toFixed(1);
+      const riskShare = (slPips / (slPips + tpPips)) * 100;
+      document.getElementById('bar-risk-fill').style.width = `${riskShare}%`;
+      document.getElementById('bar-reward-fill').style.width = `${100 - riskShare}%`;
+
+      calculateLevels();
+    }
+
+    function calculateLevels() {
+      const pairKey = document.getElementById('calc-pair').value;
+      const cfg = PAIRS_CONFIG[pairKey];
+      const pipSize = pairKey === 'CUSTOM'
+        ? (parseFloat(document.getElementById('custom-pip-size').value) || 0.0001)
+        : cfg.pipSize;
+
+      const entry = parseFloat(document.getElementById('entry-price').value) || liveRates[pairKey] || cfg.defaultRate;
+      const slPips = Math.max(0.1, parseFloat(document.getElementById('calc-sl-pips').value) || 0.1);
+      const tpPips = currentRRMode === 'custom'
+        ? (Math.max(0.1, parseFloat(document.getElementById('calc-tp-pips').value) || 0.1))
+        : slPips * parseFloat(currentRRMode);
+
+      let slPrice, tpPrice;
+      if (currentDirection === 'BUY') {
+        slPrice = entry - (slPips * pipSize);
+        tpPrice = entry + (tpPips * pipSize);
+      } else {
+        slPrice = entry + (slPips * pipSize);
+        tpPrice = entry - (tpPips * pipSize);
+      }
+
+      document.getElementById('out-sl-price').textContent = slPrice.toFixed(cfg.decimals);
+      document.getElementById('out-tp-price').textContent = tpPrice.toFixed(cfg.decimals);
+    }
+
+    function resetCalculator() {
+      document.getElementById('calc-pair').value = 'USDJPY';
+      document.getElementById('calc-balance').value = 200;
+      document.getElementById('calc-risk-pct').value = 1.5;
+      document.getElementById('calc-manual-lots').value = 0.05;
+      document.getElementById('calc-sl-pips').value = 15;
+      document.getElementById('calc-comm').value = 5;
+      setCalcMode('risk');
+      setRRMode('2');
+      setDirection('BUY');
+      onPairChange();
+      showToast('Calculadora restablecida');
+    }
+
+    // Conversor Pips <-> Puntos
+    function convertFromPips() {
+      const pips = parseFloat(document.getElementById('conv-pips').value) || 0;
+      document.getElementById('conv-points').value = Math.round(pips * 10);
+      updateConverterNotes(pips);
+    }
+
+    function convertFromPoints() {
+      const pts = parseFloat(document.getElementById('conv-points').value) || 0;
+      const pips = pts / 10;
+      document.getElementById('conv-pips').value = pips;
+      updateConverterNotes(pips);
+    }
+
+    function updateConverterNotes(pips) {
+      document.getElementById('conv-jpy-diff').textContent = (pips * 0.01).toFixed(3) + ' yenes';
+      document.getElementById('conv-eur-diff').textContent = (pips * 0.0001).toFixed(5) + ' usd';
+    }
+
+    /* ------------------------------------------------------------------------
+       4. MÓDULO 2: RELOJ DE SESIONES DE MERCADO Y ESCUDO ANTI-NOTICIAS
+       ------------------------------------------------------------------------ */
+    const SESSIONS_DATA = [
+      {
+        id: 'sydney',
+        name: 'Sesión Sídney',
+        region: 'Oceanía',
+        openUTC: 22, // 22:00 UTC
+        closeUTC: 7, // 07:00 UTC
+        pairs: 'AUD/USD, NZD/USD',
+        desc: 'Apertura semanal y consolidación tranquila.'
+      },
+      {
+        id: 'tokyo',
+        name: 'Sesión Tokio (Asia)',
+        region: 'Asia',
+        openUTC: 0,  // 00:00 UTC (19:00 COL)
+        closeUTC: 9, // 09:00 UTC (04:00 COL)
+        pairs: 'USD/JPY, EUR/JPY, GBP/JPY',
+        desc: 'Ideal para estudiar rangos asiáticos y barridas en pares con Yen.'
+      },
+      {
+        id: 'london',
+        name: 'Sesión Londres',
+        region: 'Europa',
+        openUTC: 8,  // 08:00 UTC (03:00 COL)
+        closeUTC: 17,// 17:00 UTC (12:00 COL)
+        pairs: 'EUR/USD, GBP/USD, EUR/JPY',
+        desc: 'Fuerte inyección de liquidez institucional europea.'
+      },
+      {
+        id: 'ny',
+        name: 'Sesión Nueva York',
+        region: 'América',
+        openUTC: 13, // 13:00 UTC (08:00 COL)
+        closeUTC: 22,// 22:00 UTC (17:00 COL)
+        pairs: 'USD/JPY, EUR/USD, XAU/USD',
+        desc: 'Máximo volumen diario y publicación de datos clave de EE. UU.'
+      }
+    ];
+
+    function isSessionOpen(utcHour, openUTC, closeUTC) {
+      if (openUTC < closeUTC) {
+        return utcHour >= openUTC && utcHour < closeUTC;
+      } else {
+        // Cruza medianoche UTC (ej. Sídney 22:00 a 07:00)
+        return utcHour >= openUTC || utcHour < closeUTC;
+      }
+    }
+
+    function formatHourInOffset(utcHour, offset) {
+      let h = (utcHour + offset) % 24;
+      if (h < 0) h += 24;
+      return String(Math.floor(h)).padStart(2, '0') + ':00';
+    }
+
+    function updateSessionsUI() {
+      const now = new Date();
+      const tzVal = document.getElementById('timezone-select').value;
+      const offsetHours = tzVal === 'local' ? (-now.getTimezoneOffset() / 60) : parseFloat(tzVal);
+
+      // Hora Colombia fija para el header
+      const colTime = new Date(now.getTime() + (-5 * 3600000) + (now.getTimezoneOffset() * 60000));
+      document.getElementById('header-clock').textContent = colTime.toTimeString().slice(0, 8);
+
+      // Hora seleccionada para el reloj principal
+      const selectedTime = new Date(now.getTime() + (offsetHours * 3600000) + (now.getTimezoneOffset() * 60000));
+      document.getElementById('main-session-clock').textContent = selectedTime.toTimeString().slice(0, 8);
+      document.getElementById('main-session-date').textContent = selectedTime.toLocaleDateString('es-ES', {
+        weekday: 'long', year: 'numeric', month: 'long', day: 'numeric'
+      });
+
+      const utcHourFloat = now.getUTCHours() + now.getUTCMinutes() / 60;
+      const dayOfWeek = now.getUTCDay(); // 0 Domingo, 6 Sábado
+      const isWeekend = (dayOfWeek === 6) || (dayOfWeek === 0 && utcHourFloat < 22) || (dayOfWeek === 5 && utcHourFloat >= 22);
+
+      // Banner Killzone / Liquidez
+      const kzText = document.getElementById('killzone-text');
+      if (isWeekend) {
+        kzText.textContent = 'Mercado Forex Cerrado (Fin de Semana)';
+      } else if (utcHourFloat >= 13 && utcHourFloat < 17) {
+        kzText.textContent = 'KILLZONE ACTIVA: Solapamiento Londres + Nueva York (Máxima Liquidez)';
+      } else if (utcHourFloat >= 8 && utcHourFloat < 11) {
+        kzText.textContent = 'KILLZONE LONDRES: Apertura Europea Activa';
+      } else if (utcHourFloat >= 0 && utcHourFloat < 4) {
+        kzText.textContent = 'SESIÓN TOKIO: Alta actividad en USD/JPY';
+      } else if (utcHourFloat >= 21 && utcHourFloat < 23) {
+        kzText.textContent = 'PRECAUCIÓN ROLLOVER: Cambio de día bancario (Spreads altos)';
+      } else {
+        kzText.textContent = 'Liquidez Moderada — Espera confirmaciones claras';
+      }
+
+      // Posición en barra de 24h según la zona horaria elegida
+      const selectedHourFloat = selectedTime.getHours() + selectedTime.getMinutes() / 60;
+      const markerPct = (selectedHourFloat / 24) * 100;
+      document.getElementById('timeline-now-marker').style.left = `${markerPct}%`;
+
+      // Franja de solapamiento Londres-NY (13:00 a 17:00 UTC) convertida al offset elegido
+      let overlapStart = (13 + offsetHours) % 24;
+      if (overlapStart < 0) overlapStart += 24;
+      document.getElementById('timeline-overlap-bar').style.left = `${(overlapStart / 24) * 100}%`;
+      document.getElementById('timeline-overlap-bar').style.width = `${(4 / 24) * 100}%`;
+
+      // Renderizar tarjetas de sesiones
+      const grid = document.getElementById('sessions-grid');
+      grid.innerHTML = SESSIONS_DATA.map(s => {
+        const open = !isWeekend && isSessionOpen(utcHourFloat, s.openUTC, s.closeUTC);
+        const openLocalStr = formatHourInOffset(s.openUTC, offsetHours);
+        const closeLocalStr = formatHourInOffset(s.closeUTC, offsetHours);
+
+        return `
+          <div class="card-surface rounded-2xl p-4 flex flex-col justify-between gap-3" style="${open ? 'border-color: var(--accent-border);' : ''}">
+            <div class="flex items-start justify-between gap-2">
+              <div>
+                <span class="text-[11px] font-semibold uppercase tracking-wider" style="color: var(--text-muted);">${s.region}</span>
+                <h4 class="text-sm font-bold mt-0.5">${s.name}</h4>
+              </div>
+              <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold" style="background-color: ${open ? 'var(--success-soft)' : 'var(--bg-elevated)'}; color: ${open ? 'var(--success)' : 'var(--text-muted)'};">
+                ${open ? 'ABIERTA' : 'CERRADA'}
+              </span>
+            </div>
+            <div class="font-mono-num text-xs px-2.5 py-1.5 rounded-lg card-elevated flex justify-between">
+              <span style="color: var(--text-secondary);">Horario:</span>
+              <span class="font-semibold">${openLocalStr} – ${closeLocalStr}</span>
+            </div>
+            <div class="text-xs space-y-1">
+              <div style="color: var(--accent-text);" class="font-semibold">Pares: ${s.pairs}</div>
+              <p style="color: var(--text-secondary);">${s.desc}</p>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // Radar de Noticias Automático por Par Seleccionado
+    let cachedWeekEvents = null;
+
+    function onSessionPairChange() {
+      const pairKey = document.getElementById('session-work-pair').value;
+      localStorage.setItem('tradesuite_work_pair', pairKey);
+      loadPairNewsRadar(false);
+    }
+
+    function openFilteredCalendarForPair(pairKey) {
+      selectedCalendarPairs = new Set([pairKey]);
+      localStorage.setItem('tradesuite_cal_pairs', JSON.stringify([pairKey]));
+      renderCalendarPairFilters();
+      renderTradingViewCalendar();
+      switchTab('news');
+    }
+
+    async function loadPairNewsRadar(forceRefresh = false) {
+      const pairKey = document.getElementById('session-work-pair').value;
+      const cfg = PAIRS_CONFIG[pairKey];
+      const currencies = cfg.currencies;
+      const dot = document.getElementById('pair-news-dot');
+      const summaryEl = document.getElementById('pair-news-summary');
+      const listEl = document.getElementById('pair-news-list');
+
+      summaryEl.textContent = `Analizando noticias para ${cfg.name} (${currencies.join(' / ')})...`;
+      dot.style.backgroundColor = 'var(--accent)';
+
+      try {
+        if (!cachedWeekEvents || forceRefresh) {
+          const res = await fetch('https://nfs.faireconomy.media/ff_calendar_thisweek.json', { cache: 'no-store' });
+          if (!res.ok) throw new Error('No disponible');
+          cachedWeekEvents = await res.json();
+        }
+
+        const now = new Date();
+        const todayStart = new Date(now.getFullYear(), now.getMonth(), now.getDate()).getTime();
+        const tomorrowEnd = todayStart + (2 * 24 * 3600 * 1000);
+
+        const tzVal = document.getElementById('timezone-select').value;
+        const offsetHours = tzVal === 'local' ? (-now.getTimezoneOffset() / 60) : parseFloat(tzVal);
+
+        const relevant = cachedWeekEvents
+          .filter(ev => currencies.includes(ev.country))
+          .map(ev => ({ ...ev, ts: new Date(ev.date).getTime() }))
+          .filter(ev => ev.ts >= now.getTime() - (2 * 3600 * 1000) && ev.ts < tomorrowEnd)
+          .sort((a, b) => a.ts - b.ts);
+
+        const highImpactToday = relevant.filter(ev => ev.impact === 'High' && ev.ts >= now.getTime() - (30 * 60000));
+
+        if (highImpactToday.length > 0) {
+          dot.style.backgroundColor = 'var(--danger)';
+          summaryEl.textContent = `¡Atención! ${highImpactToday.length} noticia(s) de ALTO impacto para ${cfg.name}`;
+        } else if (relevant.length > 0) {
+          dot.style.backgroundColor = 'var(--warning)';
+          summaryEl.textContent = `${relevant.length} evento(s) próximos en ${cfg.name} (sin carpeta roja inminente)`;
+        } else {
+          dot.style.backgroundColor = 'var(--success)';
+          summaryEl.textContent = `Despejado: sin noticias próximas registradas para ${cfg.name}`;
+        }
+
+        if (relevant.length === 0) {
+          listEl.innerHTML = `
+            <div class="p-3.5 rounded-xl card-elevated text-xs space-y-2">
+              <div class="font-semibold" style="color: var(--success);">Sin eventos relevantes próximos para ${currencies.join(' / ')}</div>
+              <p style="color: var(--text-secondary);">Puedes operar según tu análisis técnico, verificando siempre el spread actual.</p>
+              <button type="button" onclick="openFilteredCalendarForPair('${pairKey}')" class="text-[11px] font-semibold underline" style="color: var(--accent-text);">
+                Ver semana completa de ${cfg.name} en Calendario →
+              </button>
+            </div>
+          `;
+          return;
+        }
+
+        listEl.innerHTML = relevant.slice(0, 8).map(ev => {
+          const evDate = new Date(ev.ts + (offsetHours * 3600000) + (now.getTimezoneOffset() * 60000));
+          const timeStr = evDate.toTimeString().slice(0, 5);
+          const isToday = evDate.getDate() === now.getDate();
+          const dayLabel = isToday ? 'Hoy' : 'Mañana';
+          const impactColor = ev.impact === 'High' ? 'var(--danger)' : ev.impact === 'Medium' ? 'var(--warning)' : 'var(--text-muted)';
+          const impactLabel = ev.impact === 'High' ? 'ALTO' : ev.impact === 'Medium' ? 'MEDIO' : 'BAJO';
+
+          return `
+            <div class="p-2.5 rounded-xl card-elevated flex items-center justify-between gap-2 text-xs">
+              <div class="min-w-0">
+                <div class="flex items-center gap-1.5">
+                  <span class="font-mono-num font-bold px-1.5 py-0.5 rounded text-[10px]" style="background-color: var(--bg-surface); color: var(--accent-text);">${ev.country}</span>
+                  <span class="font-semibold truncate">${ev.title}</span>
+                </div>
+                <div class="text-[11px] mt-0.5" style="color: var(--text-muted);">
+                  ${dayLabel} ${timeStr} ${ev.forecast ? `· Est: ${ev.forecast}` : ''} ${ev.previous ? `· Prev: ${ev.previous}` : ''}
+                </div>
+              </div>
+              <span class="px-2 py-0.5 rounded-full text-[10px] font-bold whitespace-nowrap" style="color: ${impactColor}; background-color: var(--bg-surface);">
+                ${impactLabel}
+              </span>
+            </div>
+          `;
+        }).join('');
+      } catch (err) {
+        // Fallback elegante si el navegador bloquea CORS en file://
+        dot.style.backgroundColor = 'var(--warning)';
+        summaryEl.textContent = `Vigilando ${cfg.name} (${currencies.join(' / ')})`;
+        const typicalWindows = {
+          USD: 'EE. UU. (USD): 08:30 EST (NFP/IPC/PIB) y 14:00 EST (FOMC)',
+          EUR: 'Eurozona (EUR): 05:00 EST (IPC) y 08:15–08:45 EST (BCE)',
+          JPY: 'Japón (JPY): 18:50–19:50 EST (Tankan/PIB) y decisión BoJ (~22:00 EST)',
+          GBP: 'Reino Unido (GBP): 02:00 EST (IPC/PIB) y 07:00 EST (BoE)',
+          CAD: 'Canadá (CAD): 08:30 EST (Empleo/IPC) y 10:00 EST (BoC)',
+          AUD: 'Australia (AUD): 19:30–21:30 EST (Empleo/RBA)'
+        };
+        listEl.innerHTML = `
+          <div class="p-3.5 rounded-xl card-elevated text-xs space-y-2.5">
+            <div style="color: var(--text-secondary);">
+              El feed directo fue bloqueado por seguridad del navegador (CORS local). Horarios críticos para <strong>${cfg.name}</strong>:
+            </div>
+            <ul class="space-y-1 text-[11px]" style="color: var(--text-primary);">
+              ${currencies.map(c => `<li>• ${typicalWindows[c] || c}</li>`).join('')}
+            </ul>
+            <button type="button" onclick="openFilteredCalendarForPair('${pairKey}')" class="w-full py-2 rounded-xl text-xs font-bold btn-accent">
+              Ver noticias en vivo solo de ${cfg.name} →
+            </button>
+          </div>
+        `;
+      }
+    }
+
+    /* ------------------------------------------------------------------------
+       5. MÓDULO 3: CHECKLIST PRE-TRADE ("SEMÁFORO DE EJECUCIÓN" EDITABLE)
+       ------------------------------------------------------------------------ */
+    const DEFAULT_RULES = [
+      { id: 'r1', text: 'Sin noticias de alto impacto próximas para el par que opero' },
+      { id: 'r2', text: 'Dirección clara en temporalidad mayor (H1/H4) y cierre de vela confirmado' },
+      { id: 'r3', text: 'Stop Loss técnico definido y lotaje calculado según mi riesgo máximo' }
+    ];
+
+    let checklistRules = [];
+    let checkedIds = new Set();
+    let editingRuleId = null;
+
+    function saveChecklistRules() {
+      localStorage.setItem('tradesuite_checklist_rules_v2', JSON.stringify(checklistRules));
+    }
+
+    function loadChecklist() {
+      const saved = localStorage.getItem('tradesuite_checklist_rules_v2');
+      if (saved) {
+        try {
+          const parsed = JSON.parse(saved);
+          checklistRules = Array.isArray(parsed) && parsed.length > 0 ? parsed : [...DEFAULT_RULES];
+        } catch (_) {
+          checklistRules = [...DEFAULT_RULES];
+        }
+      } else {
+        checklistRules = [...DEFAULT_RULES];
+        saveChecklistRules();
+      }
+      renderChecklist();
+    }
+
+    function renderChecklist() {
+      const container = document.getElementById('checklist-items');
+      if (checklistRules.length === 0) {
+        container.innerHTML = `<div class="p-4 rounded-xl card-elevated text-xs text-center" style="color: var(--text-secondary);">No hay reglas. Agrega una abajo o restaura las 3 reglas base.</div>`;
+        updateTrafficLight();
+        return;
+      }
+
+      container.innerHTML = checklistRules.map(rule => {
+        const isChecked = checkedIds.has(rule.id);
+        const isEditing = editingRuleId === rule.id;
+
+        if (isEditing) {
+          return `
+            <form onsubmit="saveEditedRule(event, '${rule.id}')" class="p-2.5 rounded-xl border flex items-center gap-2" style="background-color: var(--bg-elevated); border-color: var(--accent-border);">
+              <input type="text" id="edit-rule-input-${rule.id}" value="${rule.text.replace(/"/g, '&quot;')}" class="input-field flex-1 rounded-lg px-3 py-1.5 text-xs sm:text-sm" autofocus />
+              <button type="submit" class="btn-accent px-3 py-1.5 rounded-lg text-xs font-semibold">Guardar</button>
+              <button type="button" onclick="cancelEditRule()" class="card-surface px-2.5 py-1.5 rounded-lg text-xs" style="color: var(--text-secondary);">Cancelar</button>
+            </form>
+          `;
+        }
+
+        return `
+          <div onclick="toggleRule('${rule.id}')" class="cursor-pointer p-3.5 rounded-xl border flex items-center justify-between gap-3 transition-all select-none"
+               style="background-color: ${isChecked ? 'var(--success-soft)' : 'var(--bg-elevated)'}; border-color: ${isChecked ? 'rgba(16,185,129,0.4)' : 'var(--border-subtle)'};">
+            <div class="flex items-center gap-3 min-w-0">
+              <div class="w-5 h-5 flex-shrink-0 rounded-md flex items-center justify-center border transition-colors"
+                   style="background-color: ${isChecked ? 'var(--success)' : 'transparent'}; border-color: ${isChecked ? 'var(--success)' : 'var(--border-strong)'};">
+                ${isChecked ? '<svg class="w-3.5 h-3.5 text-white" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>' : ''}
+              </div>
+              <span class="text-xs sm:text-sm font-medium ${isChecked ? 'line-through opacity-80' : ''}">${rule.text}</span>
+            </div>
+            <div class="flex items-center gap-1 flex-shrink-0">
+              <button type="button" onclick="startEditRule(event, '${rule.id}')" class="text-xs px-2 py-1 rounded hover:opacity-75" style="color: var(--text-secondary);" title="Editar regla">✎</button>
+              <button type="button" onclick="deleteRule(event, '${rule.id}')" class="text-xs px-2 py-1 rounded hover:opacity-75" style="color: var(--danger);" title="Eliminar regla">✕</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      updateTrafficLight();
+    }
+
+    function toggleRule(id) {
+      if (editingRuleId) return;
+      if (checkedIds.has(id)) {
+        checkedIds.delete(id);
+      } else {
+        checkedIds.add(id);
+      }
+      renderChecklist();
+    }
+
+    function startEditRule(e, id) {
+      e.stopPropagation();
+      editingRuleId = id;
+      renderChecklist();
+      const input = document.getElementById('edit-rule-input-' + id);
+      if (input) input.focus();
+    }
+
+    function saveEditedRule(e, id) {
+      e.preventDefault();
+      e.stopPropagation();
+      const input = document.getElementById('edit-rule-input-' + id);
+      const newText = input ? input.value.trim() : '';
+      if (!newText) return;
+
+      checklistRules = checklistRules.map(r => r.id === id ? { ...r, text: newText } : r);
+      saveChecklistRules();
+      editingRuleId = null;
+      renderChecklist();
+      showToast('Regla actualizada');
+    }
+
+    function cancelEditRule() {
+      editingRuleId = null;
+      renderChecklist();
+    }
+
+    function addCustomRule(e) {
+      e.preventDefault();
+      const input = document.getElementById('new-rule-input');
+      const text = input.value.trim();
+      if (!text) return;
+
+      const newRule = { id: 'r_' + Date.now(), text };
+      checklistRules.push(newRule);
+      saveChecklistRules();
+      input.value = '';
+      renderChecklist();
+      showToast('Regla añadida');
+    }
+
+    function deleteRule(e, id) {
+      e.stopPropagation();
+      checkedIds.delete(id);
+      checklistRules = checklistRules.filter(r => r.id !== id);
+      saveChecklistRules();
+      renderChecklist();
+      showToast('Regla eliminada');
+    }
+
+    function restoreDefaultRules() {
+      checkedIds.clear();
+      editingRuleId = null;
+      checklistRules = [...DEFAULT_RULES];
+      saveChecklistRules();
+      renderChecklist();
+      showToast('3 reglas base restauradas');
+    }
+
+    function resetChecklist() {
+      checkedIds.clear();
+      editingRuleId = null;
+      renderChecklist();
+      showToast('Checklist reiniciado');
+    }
+
+    function updateTrafficLight() {
+      const total = checklistRules.length;
+      const done = checkedIds.size;
+      document.getElementById('checklist-counter').textContent = `${done} / ${total} cumplidas`;
+
+      const red = document.getElementById('light-red');
+      const amber = document.getElementById('light-amber');
+      const green = document.getElementById('light-green');
+      const box = document.getElementById('traffic-verdict-box');
+      const title = document.getElementById('traffic-verdict-title');
+      const desc = document.getElementById('traffic-verdict-desc');
+
+      red.style.opacity = '0.2';
+      red.style.boxShadow = 'none';
+      amber.style.opacity = '0.2';
+      amber.style.boxShadow = 'none';
+      green.style.opacity = '0.2';
+      green.style.boxShadow = 'none';
+
+      if (done === total && total > 0) {
+        green.style.opacity = '1';
+        green.style.boxShadow = '0 0 28px rgba(16, 185, 129, 0.7)';
+        box.style.backgroundColor = 'var(--success-soft)';
+        box.style.borderColor = 'rgba(16, 185, 129, 0.45)';
+        title.style.color = 'var(--success)';
+        title.textContent = 'LUZ VERDE — EJECUCIÓN VÁLIDA';
+        desc.textContent = 'Todas tus reglas están alineadas. Ejecuta con disciplina y respeta tu SL.';
+      } else if (done >= Math.ceil(total / 2)) {
+        amber.style.opacity = '1';
+        amber.style.boxShadow = '0 0 28px rgba(245, 158, 11, 0.65)';
+        box.style.backgroundColor = 'var(--warning-soft)';
+        box.style.borderColor = 'rgba(245, 158, 11, 0.45)';
+        title.style.color = 'var(--warning)';
+        title.textContent = 'FALTAN CONFIRMACIONES';
+        desc.textContent = `Aún te faltan ${total - done} verificaciones obligatorias antes de entrar.`;
+      } else {
+        red.style.opacity = '1';
+        red.style.boxShadow = '0 0 28px rgba(239, 68, 68, 0.65)';
+        box.style.backgroundColor = 'var(--danger-soft)';
+        box.style.borderColor = 'rgba(239, 68, 68, 0.4)';
+        title.style.color = 'var(--danger)';
+        title.textContent = 'NO OPERAR TODAVÍA';
+        desc.textContent = 'Faltan validaciones críticas. Entrar ahora sería improvisar.';
+      }
+    }
+
+    /* ------------------------------------------------------------------------
+       6. MÓDULO 4: DICCIONARIO DE TRADING Y ATLAS VISUAL DE VELAS
+       ------------------------------------------------------------------------ */
+    const DICTIONARY_TERMS = [
+      { term: 'Pip', abbr: 'Percentage in Point', cat: 'Básicos & Forex', def: 'Unidad mínima estándar de movimiento en Forex. En EUR/USD es el 4.º decimal (0.0001) y en USD/JPY es el 2.º decimal (0.01).', ex: 'Si USD/JPY sube de 155.10 a 155.25, avanzó 15 pips.' },
+      { term: 'Pipette / Punto', abbr: 'Fracción de Pip', cat: 'Básicos & Forex', def: 'Décima parte de un pip (5.º decimal en EUR/USD o 3.º decimal en USD/JPY). MetaTrader 5 mide distancias en puntos.', ex: '150 puntos en MT5 equivalen exactamente a 15 pips.' },
+      { term: 'Spread', abbr: 'Diferencial Ask-Bid', cat: 'Básicos & Forex', def: 'Diferencia entre el precio de compra (Ask) y el de venta (Bid). Es el costo implícito que cobra el bróker al abrir una orden.', ex: 'En horas de rollover bancario el spread puede ampliarse de 1 pip a 6 pips.' },
+      { term: 'Lotaje (Lot)', abbr: 'Tamaño de Contrato', cat: 'Básicos & Forex', def: 'Volumen de la posición. 1.00 lote estándar = 100,000 unidades; 0.10 = mini lote; 0.01 = micro lote (1,000 unidades).', ex: 'Con 0.01 lotes en USD/JPY cada pip vale ~$0.065 USD.' },
+      { term: 'Swap', abbr: 'Rollover Nocturno', cat: 'Básicos & Forex', def: 'Interés que se cobra o se paga por mantener una operación abierta de un día para otro tras el cierre de Nueva York.', ex: 'En Day Trading intradía suele ser $0.00 si cierras antes de las 5:00 p. m. EST.' },
+      { term: 'Apalancamiento', abbr: 'Leverage (1:100, 1:200)', cat: 'Básicos & Forex', def: 'Capital prestado temporalmente por el bróker para operar posiciones mayores a tu saldo. No aumenta el riesgo si controlas el lotaje.', ex: 'Con $100 y 0.01 lotes controlas $1,000 (apalancamiento efectivo 10x).' },
+      { term: 'Slippage', abbr: 'Deslizamiento', cat: 'Básicos & Forex', def: 'Diferencia entre el precio solicitado y el precio real al que se ejecuta la orden debido a alta volatilidad o falta de liquidez.', ex: 'Muy común segundos después de publicarse el NFP o IPC.' },
+      { term: 'OHLC', abbr: 'Open, High, Low, Close', cat: 'Básicos & Forex', def: 'Los cuatro datos de toda vela japonesa: Apertura, Máximo, Mínimo y Cierre. El cierre es el dato más relevante.', ex: 'Esperar el Close evita entrar en mechas que aún no terminan de formarse.' },
+      { term: 'Liquidity Sweep', abbr: 'Barrida de Liquidez', cat: 'Estructura & Liquidez', def: 'Movimiento institucional que perfora brevemente un máximo o mínimo previo para activar Stop Loss minoristas y luego revierte con fuerza.', ex: 'El precio rompe un piso en 155.00 hasta 154.92 y cierra de vuelta en 155.06.' },
+      { term: 'BOS', abbr: 'Break of Structure', cat: 'Estructura & Liquidez', def: 'Quiebre de estructura a favor de la tendencia dominante (un nuevo máximo más alto en tendencia alcista o mínimo más bajo en bajista).', ex: 'Confirma continuidad institucional tras un retroceso.' },
+      { term: 'CHoCH', abbr: 'Change of Character', cat: 'Estructura & Liquidez', def: 'Primer quiebre de estructura en contra de la tendencia previa; advierte un posible giro o cambio de dirección.', ex: 'En tendencia alcista, el precio perfora el último valle relevante.' },
+      { term: 'Pullback', abbr: 'Retroceso Sano', cat: 'Estructura & Liquidez', def: 'Pausa temporal del precio en contra de la tendencia principal hacia una zona de soporte, resistencia o media móvil antes de continuar.', ex: 'En tendencia alcista, esperar el pullback permite comprar barato con SL corto.' },
+      { term: 'FVG', abbr: 'Fair Value Gap / Imbalance', cat: 'Estructura & Liquidez', def: 'Vacío de liquidez formado por tres velas consecutivas donde la mecha de la 1.ª y la 3.ª no se solapan con el cuerpo central de la 2.ª.', ex: 'El precio suele regresar a rellenar parcial o totalmente ese desequilibrio.' },
+      { term: 'Order Block (OB)', abbr: 'Bloque de Órdenes', cat: 'Estructura & Liquidez', def: 'Última vela contraria antes de un impulso institucional fuerte que rompe estructura; zona donde quedaron órdenes pendientes.', ex: 'La última vela roja antes de una subida explosiva con BOS.' },
+      { term: 'Cambio de Polaridad', abbr: 'S/R Flip', cat: 'Estructura & Liquidez', def: 'Fenómeno técnico donde una resistencia rota con fuerza pasa a funcionar como nuevo soporte (o viceversa).', ex: 'Rompe techo en $50 con alto volumen y luego rebota en $50.50.' },
+      { term: 'Bull / Bear Trap', abbr: 'Trampa Alcista o Bajista', cat: 'Estructura & Liquidez', def: 'Ruptura falsa de un nivel clave con bajo volumen que atrapa compradores o vendedores tardíos antes de girar en contra.', ex: 'Cierra ligeramente sobre el techo sin volumen y cae de vuelta.' },
+      { term: 'EMA', abbr: 'Exponential Moving Average', cat: 'Indicadores', def: 'Media móvil exponencial que da mayor peso a los precios recientes. Las más usadas son EMA 20 (ritmo corto) y EMA 200 (tendencia macro).', ex: 'Usar la EMA 20 como soporte dinámico en retrocesos.' },
+      { term: 'Bandas de Bollinger', abbr: 'BB (20, 2)', cat: 'Indicadores', def: 'Indicador de volatilidad compuesto por una media móvil central y dos desviaciones estándar (superior e inferior).', ex: 'Perforar la banda externa y dejar mecha de rechazo sugiere posible reversión a la banda media.' },
+      { term: 'ATR', abbr: 'Average True Range', cat: 'Indicadores', def: 'Mide la volatilidad promedio de un activo en pips durante N periodos. Útil para dar respiro al Stop Loss.', ex: 'Si el ATR en M15 es de 8 pips, un SL de 2 pips es demasiado estrecho.' },
+      { term: 'RSI', abbr: 'Relative Strength Index', cat: 'Indicadores', def: 'Oscilador de impulso (0 a 100) que detecta sobrecompra (>70), sobreventa (<30) y divergencias de agotamiento.', ex: 'Divergencia bajista cuando el precio hace máximo mayor pero el RSI hace máximo menor.' },
+      { term: 'NFP', abbr: 'Non-Farm Payrolls', cat: 'Macro & Noticias', def: 'Nóminas No Agrícolas de EE. UU. Se publica el primer viernes de cada mes a las 8:30 a. m. EST y genera extrema volatilidad en USD.', ex: 'Evitar abrir operaciones 15 minutos antes y después del dato.' },
+      { term: 'CPI / IPC', abbr: 'Consumer Price Index', cat: 'Macro & Noticias', def: 'Índice de Precios al Consumidor (inflación). Si sale más alto de lo esperado suele fortalecer al dólar por expectativas de tasas altas.', ex: 'Uno de los eventos más explosivos para EUR/USD y USD/JPY.' },
+      { term: 'FOMC / Fed', abbr: 'Reserva Federal EE. UU.', cat: 'Macro & Noticias', def: 'Comité que decide las tasas de interés en Estados Unidos. Sus comunicados y conferencias definen tendencias de semanas.', ex: 'Subida de tasas suele impulsar USD/JPY al alza.' },
+      { term: 'BoJ', abbr: 'Bank of Japan', cat: 'Macro & Noticias', def: 'Banco Central de Japón. Sus decisiones de política monetaria e intervenciones cambiarias provocan movimientos bruscos en el Yen.', ex: 'Vigilar calendario japonés por la noche (hora Colombia).' },
+      { term: 'BCE', abbr: 'Banco Central Europeo', cat: 'Macro & Noticias', def: 'Institución encargada de la política monetaria de la Eurozona y las tasas de interés del Euro (EUR).', ex: 'Sus decisiones impactan directamente al EUR/USD.' },
+      { term: 'Stop Loss (SL)', abbr: 'Orden de Invalidez', cat: 'Gestión & Métricas', def: 'Nivel de precio predefinido donde se cierra la operación en pérdida controlada porque la hipótesis técnica dejó de ser válida.', ex: 'Colocado unos pips detrás de la mecha que barrió liquidez.' },
+      { term: 'Take Profit (TP)', abbr: 'Toma de Ganancias', cat: 'Gestión & Métricas', def: 'Orden automática que cierra la posición con beneficio al alcanzar el objetivo técnico o de liquidez.', ex: 'Ubicado justo antes del siguiente máximo o mínimo relevante.' },
+      { term: 'Ratio R:R', abbr: 'Risk / Reward Ratio', cat: 'Gestión & Métricas', def: 'Proporción entre lo que arriesgas (SL) y lo que proyectas ganar (TP). Un 1:2 significa ganar el doble de lo arriesgado.', ex: 'SL de 10 pips y TP de 20 pips = Ratio 1:2.' },
+      { term: 'Drawdown (DD)', abbr: 'Reducción de Capital', cat: 'Gestión & Métricas', def: 'Caída porcentual o monetaria desde un pico máximo de balance hasta el punto más bajo antes de recuperarse.', ex: 'Arriesgar 1% por trade limita el drawdown en rachas negativas.' },
+      { term: 'Win Rate', abbr: 'Tasa de Acierto', cat: 'Gestión & Métricas', def: 'Porcentaje de operaciones ganadoras sobre el total ejecutado. Con ratio 1:2 solo necesitas superar el 33.4% para ser rentable.', ex: '40 ganadas de 100 = 40% Win Rate.' },
+      { term: 'Expectancy / Esperanza', abbr: 'Expectancy', cat: 'Gestión & Métricas', def: 'Promedio neto que ganas o pierdes por cada operación ejecutada a largo plazo tras descontar comisiones y spreads.', ex: 'E = (%Acierto × Ganancia Media) - (%Fallo × Pérdida Media).' },
+      { term: 'Backtesting', abbr: 'Prueba Histórica', cat: 'Gestión & Métricas', def: 'Simular reglas objetivas sobre datos pasados (vela por vela) para validar si una estrategia tiene ventaja estadística antes de operar en vivo.', ex: 'Probar 100 entradas en modo Replay sin ver velas futuras.' },
+      // Términos clave para operar Euro (EUR) y Yen (JPY)
+      { term: 'Carry Trade (JPY)', abbr: 'Diferencial de Interés', cat: 'Macro & Noticias', def: 'Estrategia institucional donde se pide prestado en una moneda de tasa baja (históricamente el Yen japonés) para invertir en activos de mayor rendimiento como el USD o EUR.', ex: 'Cuando sube el apetito por riesgo, el Carry Trade suele impulsar al alza a USD/JPY y EUR/JPY.' },
+      { term: 'Diferencial de Tasas (US10Y - JP10Y)', abbr: 'Yield Spread', cat: 'Macro & Noticias', def: 'Brecha entre el rendimiento de los bonos a 10 años de EE. UU. (o Alemania para EUR) y Japón. Es el motor principal de las tendencias en USD/JPY y EUR/USD.', ex: 'Si el bono US10Y sube fuerte mientras el JP10Y sigue bajo, USD/JPY tiende a subir.' },
+      { term: 'Intervención Cambiaria (MoF)', abbr: 'Ministry of Finance / BoJ', cat: 'Macro & Noticias', def: 'Compra o venta directa de yenes ejecutada por el Banco de Japón por orden del Ministerio de Finanzas cuando USD/JPY cae o sube demasiado rápido.', ex: 'Movimientos súbitos de 200–400 pips en minutos sin noticia programada suelen ser señal de intervención.' },
+      { term: 'Fixing de Tokio (9:55 JST)', abbr: 'Nakane / Gotobi', cat: 'Básicos & Forex', def: 'Fijación diaria del tipo de cambio bancario en Japón (9:55 a. m. Tokio / 19:55 EST). Los días múltiplos de 5 (Gotobi: 5, 10, 15, 20, 25, 30) suele haber demanda real de dólares.', ex: 'USD/JPY suele mostrar volatilidad puntual entre 19:45 y 20:05 hora Colombia.' },
+      { term: 'IPC de Tokio & Tankan', abbr: 'Tokyo Core CPI / BoJ Tankan', cat: 'Macro & Noticias', def: 'El IPC de Tokio se publica semanas antes que el nacional y adelanta la inflación japonesa; la encuesta Tankan mide el sentimiento empresarial de Japón.', ex: 'Un IPC de Tokio mayor al esperado aumenta apuestas de subida de tasas del BoJ y fortalece al Yen.' },
+      { term: 'DXY (Índice del Dólar)', abbr: 'US Dollar Index', cat: 'Macro & Noticias', def: 'Mide la fuerza del dólar estadounidense frente a una canasta de 6 divisas donde el Euro (EUR) pesa ~57.6% y el Yen (JPY) ~13.6%.', ex: 'Tiene correlación inversa muy fuerte con EUR/USD y directa con USD/JPY.' },
+      { term: 'Correlación EUR/USD vs DXY', abbr: 'Confirmación SMT / DXY', cat: 'Estructura & Liquidez', def: 'Comparar los máximos/mínimos del EUR/USD con el DXY. Si EUR/USD hace un mínimo más bajo pero el DXY no logra hacer un máximo más alto, hay divergencia institucional.', ex: 'Muy útil en apertura de Londres o Nueva York para detectar giros en EUR/USD.' },
+      { term: 'Bund Alemán (DE10Y)', abbr: 'Bono Soberano Eurozona', cat: 'Macro & Noticias', def: 'Referencia de tasas de interés a 10 años en Europa. Comparar el diferencial US10Y vs DE10Y explica la dirección macro del EUR/USD.', ex: 'Si el Bund sube más rápido que el bono de EE. UU., el Euro gana tracción alcista.' },
+      { term: 'PMIs Eurozona / IFO & ZEW', abbr: 'Flash PMI / Alemania', cat: 'Macro & Noticias', def: 'Indicadores adelantados de actividad manufacturera y de servicios en Alemania y la Eurozona. Se publican en la mañana europea y mueven fuerte al EUR.', ex: 'Un PMI por debajo de 50 indica contracción económica y suele presionar a la baja al EUR/USD.' },
+      { term: 'London Fix (16:00 GMT)', abbr: 'WM/Refinitiv Fix', cat: 'Básicos & Forex', def: 'Ventana de cierre institucional en Londres (11:00 a. m. EST / Colombia) donde fondos rebalancean carteras de EUR, GBP y USD, generando barridas rápidas.', ex: 'A fin de mes el London Fix produce velas de alta liquidez en EUR/USD.' },
+      { term: 'Rango Asiático (Asian Range)', abbr: 'Consolidación Tokio', cat: 'Estructura & Liquidez', def: 'Caja de precios formada durante la sesión de Tokio (00:00–07:00 UTC). En EUR/USD suele ser un rango estrecho que Londres barre al abrir.', ex: 'Londres rompe falsamente el mínimo del rango asiático en EUR/USD para luego subir todo el día.' },
+      { term: 'Triangulación EUR/JPY', abbr: 'Cruce Sintético', cat: 'Básicos & Forex', def: 'El precio de EUR/JPY equivale matemáticamente a multiplicar EUR/USD × USD/JPY. Su volatilidad suma el impulso de ambos pares mayores.', ex: 'Si EUR/USD sube y USD/JPY también sube al mismo tiempo, EUR/JPY acelera con fuerza.' },
+      { term: 'Números Redondos (.00 / .50)', abbr: 'Niveles Psicológicos', cat: 'Estructura & Liquidez', def: 'Precios institucionales terminados en doble cero (ej. 1.0800 en EUR/USD o 155.00 en USD/JPY) donde se acumulan órdenes límite y Stop Loss.', ex: 'En USD/JPY cada nivel .00 y .50 actúa como imán y zona frecuente de rechazo.' },
+      { term: 'Valor del Pip: EUR vs JPY', abbr: 'Cálculo de Conversión', cat: 'Básicos & Forex', def: 'En EUR/USD (USD es divisa cotizada) 1 pip siempre vale $10 por lote estándar; en USD/JPY y EUR/JPY (JPY es cotizada) el valor en USD varía según la tasa USD/JPY.', ex: 'Con USD/JPY en 155.00, 1 pip de 1.00 lote vale ~$6.45 USD (1000 / 155).' }
+    ];
+
+    const CANDLE_PATTERNS = [
+      {
+        title: 'Estrella Fugaz (Shooting Star)',
+        bias: 'Rechazo Bajista',
+        biasColor: 'var(--danger)',
+        desc: 'Cuerpo pequeño en la base y mecha superior al menos 2x–3x más larga. Muestra que los compradores subieron el precio pero los vendedores lo rechazaron con fuerza antes del cierre.',
+        tip: 'Trampa común: Aunque cierre ligeramente verde, es una señal de debilidad si ocurre en una resistencia o banda superior.',
+        svg: `<svg viewBox="0 0 120 120" class="w-24 h-24 mx-auto">
+                <line x1="60" y1="12" x2="60" y2="85" stroke="#ef4444" stroke-width="3" stroke-linecap="round"/>
+                <rect x="46" y="85" width="28" height="16" rx="3" fill="#ef4444"/>
+                <line x1="60" y1="101" x2="60" y2="108" stroke="#ef4444" stroke-width="3" stroke-linecap="round"/>
+              </svg>`
+      },
+      {
+        title: 'Martillo / Pin Bar Alcista',
+        bias: 'Rechazo Alcista',
+        biasColor: 'var(--success)',
+        desc: 'Cuerpo pequeño en la parte superior y mecha inferior larga. Indica que los vendedores empujaron abajo (frecuentemente barriendo liquidez), pero los compradores absorbieron todo.',
+        tip: 'Uso técnico: Coloca tu Stop Loss unos pips por debajo de la punta inferior de esta mecha.',
+        svg: `<svg viewBox="0 0 120 120" class="w-24 h-24 mx-auto">
+                <line x1="60" y1="12" x2="60" y2="20" stroke="#10b981" stroke-width="3" stroke-linecap="round"/>
+                <rect x="46" y="20" width="28" height="16" rx="3" fill="#10b981"/>
+                <line x1="60" y1="36" x2="60" y2="108" stroke="#10b981" stroke-width="3" stroke-linecap="round"/>
+              </svg>`
+      },
+      {
+        title: 'Envolvente Alcista (Bullish Engulfing)',
+        bias: 'Giro Alcista Confirmado',
+        biasColor: 'var(--success)',
+        desc: 'Una vela verde amplia cuyo cuerpo cubre por completo el cuerpo de la vela roja anterior en una zona de soporte o tras una barrida de liquidez.',
+        tip: 'Clave: Espera el cierre completo de la vela verde antes de validar la entrada.',
+        svg: `<svg viewBox="0 0 120 120" class="w-24 h-24 mx-auto">
+                <line x1="40" y1="42" x2="40" y2="86" stroke="#ef4444" stroke-width="2.5"/>
+                <rect x="30" y="50" width="20" height="28" rx="2" fill="#ef4444"/>
+                <line x1="78" y1="22" x2="78" y2="98" stroke="#10b981" stroke-width="2.5"/>
+                <rect x="66" y="34" width="24" height="54" rx="3" fill="#10b981"/>
+              </svg>`
+      },
+      {
+        title: 'Envolvente Bajista (Bearish Engulfing)',
+        bias: 'Giro Bajista Confirmado',
+        biasColor: 'var(--danger)',
+        desc: 'Una vela roja sólida que envuelve por completo el cuerpo de la vela verde previa en un techo o resistencia, demostrando toma de control vendedora.',
+        tip: 'El Stop Loss técnico suele ubicarse por encima del máximo de ambas velas.',
+        svg: `<svg viewBox="0 0 120 120" class="w-24 h-24 mx-auto">
+                <line x1="40" y1="34" x2="40" y2="78" stroke="#10b981" stroke-width="2.5"/>
+                <rect x="30" y="42" width="20" height="28" rx="2" fill="#10b981"/>
+                <line x1="78" y1="22" x2="78" y2="98" stroke="#ef4444" stroke-width="2.5"/>
+                <rect x="66" y="32" width="24" height="54" rx="3" fill="#ef4444"/>
+              </svg>`
+      },
+      {
+        title: 'Doji de Indecisión',
+        bias: 'Equilibrio / Pausa',
+        biasColor: 'var(--warning)',
+        desc: 'La apertura y el cierre ocurren prácticamente al mismo nivel, dejando mechas arriba y abajo. Refleja empate temporal entre compradores y vendedores.',
+        tip: 'No operes un Doji aislado: espera la siguiente vela que rompa su máximo o mínimo.',
+        svg: `<svg viewBox="0 0 120 120" class="w-24 h-24 mx-auto">
+                <line x1="60" y1="18" x2="60" y2="102" stroke="#f59e0b" stroke-width="3" stroke-linecap="round"/>
+                <rect x="42" y="58" width="36" height="4" rx="2" fill="#f59e0b"/>
+              </svg>`
+      },
+      {
+        title: 'Vela Marubozu de Impulso',
+        bias: 'Fuerza Direccional',
+        biasColor: 'var(--accent-text)',
+        desc: 'Cuerpo muy amplio con mechas mínimas o inexistentes. Indica convicción institucional fuerte en una dirección y suele acompañar rupturas reales (BOS).',
+        tip: 'No persigas la vela al cierre; espera un pequeño retroceso sano hacia el 50% o nivel roto.',
+        svg: `<svg viewBox="0 0 120 120" class="w-24 h-24 mx-auto">
+                <line x1="60" y1="14" x2="60" y2="106" stroke="#10b981" stroke-width="2.5"/>
+                <rect x="44" y="18" width="32" height="84" rx="3" fill="#10b981"/>
+              </svg>`
+      }
+    ];
+
+    function switchDictSubtab(sub) {
+      const termsBtn = document.getElementById('subtab-terms');
+      const candlesBtn = document.getElementById('subtab-candles');
+      const termsView = document.getElementById('dict-terms-view');
+      const candlesView = document.getElementById('dict-candles-view');
+      const searchWrap = document.getElementById('dict-search-wrapper');
+
+      if (sub === 'terms') {
+        termsBtn.className = 'btn-accent px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold';
+        candlesBtn.className = 'card-elevated px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold';
+        termsView.classList.remove('hidden');
+        candlesView.classList.add('hidden');
+        searchWrap.classList.remove('hidden');
+      } else {
+        candlesBtn.className = 'btn-accent px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold';
+        termsBtn.className = 'card-elevated px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold';
+        candlesView.classList.remove('hidden');
+        termsView.classList.add('hidden');
+        searchWrap.classList.add('hidden');
+      }
+    }
+
+    function renderDictionary() {
+      const countBadge = document.getElementById('dict-count-badge');
+      if (countBadge) countBadge.textContent = DICTIONARY_TERMS.length;
+
+      const query = document.getElementById('dict-search').value.toLowerCase().trim();
+      const cat = document.getElementById('dict-category').value;
+      const container = document.getElementById('dict-terms-view');
+
+      const filtered = DICTIONARY_TERMS.filter(item => {
+        const matchCat = cat === 'ALL' || item.cat === cat;
+        const matchQuery = !query ||
+          item.term.toLowerCase().includes(query) ||
+          item.abbr.toLowerCase().includes(query) ||
+          item.def.toLowerCase().includes(query);
+        return matchCat && matchQuery;
+      });
+
+      if (filtered.length === 0) {
+        container.innerHTML = `<div class="col-span-full card-surface rounded-2xl p-8 text-center text-sm" style="color: var(--text-secondary);">No se encontraron términos que coincidan con "${query}".</div>`;
+        return;
+      }
+
+      container.innerHTML = filtered.map(item => `
+        <div class="card-surface rounded-2xl p-5 flex flex-col justify-between gap-3">
+          <div>
+            <div class="flex items-start justify-between gap-2 mb-1.5">
+              <h4 class="text-sm sm:text-base font-bold">${item.term}</h4>
+              <span class="text-[10px] font-semibold px-2 py-0.5 rounded-full whitespace-nowrap" style="background-color: var(--accent-soft); color: var(--accent-text);">
+                ${item.cat}
+              </span>
+            </div>
+            <div class="font-mono-num text-[11px] mb-2" style="color: var(--text-muted);">${item.abbr}</div>
+            <p class="text-xs leading-relaxed" style="color: var(--text-secondary);">${item.def}</p>
+          </div>
+          <div class="p-2.5 rounded-xl card-elevated text-[11px]" style="color: var(--text-primary);">
+            <span class="font-semibold" style="color: var(--accent-text);">Ejemplo:</span> ${item.ex}
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function renderCandlesAtlas() {
+      const container = document.getElementById('dict-candles-view');
+      container.innerHTML = CANDLE_PATTERNS.map(c => `
+        <div class="card-surface rounded-2xl p-5 flex flex-col justify-between gap-4">
+          <div class="flex items-center justify-between gap-2">
+            <h4 class="text-sm font-bold">${c.title}</h4>
+            <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full card-elevated" style="color: ${c.biasColor};">${c.bias}</span>
+          </div>
+          <div class="py-3 rounded-xl card-elevated flex items-center justify-center">
+            ${c.svg}
+          </div>
+          <p class="text-xs leading-relaxed" style="color: var(--text-secondary);">${c.desc}</p>
+          <div class="p-2.5 rounded-xl text-[11px]" style="background-color: var(--accent-soft); border: 1px solid var(--accent-border);">
+            ${c.tip}
+          </div>
+        </div>
+      `).join('');
+    }
+
+    /* ------------------------------------------------------------------------
+       7. MÓDULO 5: CALENDARIO TRADINGVIEW Y DIRECTORIO DE NOTICIAS / FOROS
+       ------------------------------------------------------------------------ */
+    /* ------------------------------------------------------------------------
+       7. MÓDULO 5: CALENDARIO TRADINGVIEW (FILTRO MULTI-PAR) Y NOTICIAS
+       ------------------------------------------------------------------------ */
+    const CALENDAR_PAIR_OPTIONS = [
+      { key: 'EURUSD', label: 'EUR/USD', countries: ['eu', 'us'], currencies: ['EUR', 'USD'] },
+      { key: 'USDJPY', label: 'USD/JPY', countries: ['us', 'jp'], currencies: ['USD', 'JPY'] },
+      { key: 'GBPUSD', label: 'GBP/USD', countries: ['gb', 'us'], currencies: ['GBP', 'USD'] },
+      { key: 'EURJPY', label: 'EUR/JPY', countries: ['eu', 'jp'], currencies: ['EUR', 'JPY'] },
+      { key: 'GBPJPY', label: 'GBP/JPY', countries: ['gb', 'jp'], currencies: ['GBP', 'JPY'] },
+      { key: 'XAUUSD', label: 'XAU/USD (Oro)', countries: ['us'], currencies: ['USD'] },
+      { key: 'USDCAD', label: 'USD/CAD', countries: ['us', 'ca'], currencies: ['USD', 'CAD'] },
+      { key: 'AUDUSD', label: 'AUD/USD', countries: ['au', 'us'], currencies: ['AUD', 'USD'] }
+    ];
+
+    let selectedCalendarPairs = new Set(
+      JSON.parse(localStorage.getItem('tradesuite_cal_pairs') || '["EURUSD","USDJPY"]')
+    );
+
+    function renderCalendarPairFilters() {
+      const container = document.getElementById('cal-pair-filters');
+      if (!container) return;
+
+      container.innerHTML = CALENDAR_PAIR_OPTIONS.map(p => {
+        const active = selectedCalendarPairs.has(p.key);
+        return `
+          <button type="button" onclick="toggleCalendarPair('${p.key}')"
+            class="px-3 py-1.5 rounded-xl text-xs font-semibold transition-all flex items-center gap-1.5 ${active ? 'btn-accent' : 'card-surface'}"
+            style="${active ? '' : 'color: var(--text-secondary);'}">
+            <span>${active ? '✓' : '+'}</span>
+            <span>${p.label}</span>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function toggleCalendarPair(pairKey) {
+      if (selectedCalendarPairs.has(pairKey)) {
+        selectedCalendarPairs.delete(pairKey);
+      } else {
+        selectedCalendarPairs.add(pairKey);
+      }
+      localStorage.setItem('tradesuite_cal_pairs', JSON.stringify(Array.from(selectedCalendarPairs)));
+      renderCalendarPairFilters();
+      renderTradingViewCalendar();
+    }
+
+    function toggleAllCalendarPairs(selectAll) {
+      if (selectAll) {
+        selectedCalendarPairs = new Set(CALENDAR_PAIR_OPTIONS.map(p => p.key));
+      } else {
+        selectedCalendarPairs.clear();
+      }
+      localStorage.setItem('tradesuite_cal_pairs', JSON.stringify(Array.from(selectedCalendarPairs)));
+      renderCalendarPairFilters();
+      renderTradingViewCalendar();
+    }
+
+    const NEWS_SOURCES = [
+      {
+        name: 'FinancialJuice',
+        tag: 'Noticias en Tiempo Real',
+        desc: 'Feed ultrarrápido de titulares económicos, bancos centrales y alertas de última hora que mueven el USD y el Yen al segundo.',
+        url: 'https://www.financialjuice.com/'
+      },
+      {
+        name: 'Forex Factory',
+        tag: 'Calendario & Foro Institucional',
+        desc: 'El estándar en Forex para filtrar noticias de carpeta roja, revisar consensos vs. dato real y leer hilos técnicos por par.',
+        url: 'https://www.forexfactory.com/'
+      },
+      {
+        name: 'Investing.com (ES)',
+        tag: 'Calendario Económico',
+        desc: 'Calendario macro en español con filtros por país e impacto (3 estrellas), ideal para revisar antes de cada sesión.',
+        url: 'https://es.investing.com/economic-calendar/'
+      },
+      {
+        name: 'Trading Economics',
+        tag: 'Datos Macro & Tasas',
+        desc: 'Historial limpio de inflación (IPC), tasas de interés de la Fed, BoJ y BCE, y PIB global sin ruido.',
+        url: 'https://tradingeconomics.com/'
+      },
+      {
+        name: 'FXStreet (ES)',
+        tag: 'Análisis Divisas',
+        desc: 'Cobertura especializada en EUR/USD, USD/JPY y Oro con reportes técnicos de apertura europea y americana.',
+        url: 'https://www.fxstreet.es/'
+      },
+      {
+        name: 'Reuters Markets',
+        tag: 'Agencia Primaria',
+        desc: 'Fuente primaria de declaraciones de miembros de la Reserva Federal, Banco de Japón y eventos geopolíticos.',
+        url: 'https://www.reuters.com/markets/'
+      },
+      {
+        name: 'TradingView Ideas',
+        tag: 'Comunidad Gráfica',
+        desc: 'Explora ideas técnicas publicadas sobre USD/JPY y EUR/USD y compara lecturas de estructura.',
+        url: 'https://es.tradingview.com/markets/currencies/ideas/'
+      },
+      {
+        name: 'BabyPips Forum',
+        tag: 'Foro Educativo',
+        desc: 'Comunidad activa de traders de Forex enfocada en acción del precio, gestión de riesgo y psicología.',
+        url: 'https://forums.babypips.com/'
+      }
+    ];
+
+    function renderTradingViewCalendar() {
+      const container = document.getElementById('tv-calendar-container');
+      if (!container) return;
+
+      const countriesSet = new Set();
+      const currenciesSet = new Set();
+      CALENDAR_PAIR_OPTIONS.forEach(p => {
+        if (selectedCalendarPairs.has(p.key)) {
+          p.countries.forEach(c => countriesSet.add(c));
+          p.currencies.forEach(cur => currenciesSet.add(cur));
+        }
+      });
+
+      const activeCountriesLabel = document.getElementById('cal-active-countries');
+      if (activeCountriesLabel) {
+        activeCountriesLabel.textContent = currenciesSet.size > 0
+          ? Array.from(currenciesSet).join(', ')
+          : 'Ninguno seleccionado';
+      }
+
+      if (countriesSet.size === 0) {
+        container.innerHTML = `
+          <div class="w-full h-full flex flex-col items-center justify-center p-6 text-center gap-2">
+            <p class="text-sm font-semibold">No hay pares seleccionados en el filtro</p>
+            <p class="text-xs" style="color: var(--text-secondary);">Selecciona uno o varios pares arriba (ej. EUR/USD, USD/JPY) para mostrar sus noticias en tiempo real.</p>
+          </div>
+        `;
+        return;
+      }
+
+      const importanceEl = document.getElementById('cal-importance-filter');
+      const importanceFilter = importanceEl ? importanceEl.value : '0,1';
+
+      const currentTheme = document.documentElement.getAttribute('data-theme') || 'crimson';
+      const tvColorTheme = currentTheme === 'daylight' ? 'light' : 'dark';
+
+      container.innerHTML = '';
+      const widgetWrapper = document.createElement('div');
+      widgetWrapper.className = 'tradingview-widget-container w-full h-full';
+
+      const widgetDiv = document.createElement('div');
+      widgetDiv.className = 'tradingview-widget-container__widget w-full h-full';
+      widgetWrapper.appendChild(widgetDiv);
+
+      const script = document.createElement('script');
+      script.type = 'text/javascript';
+      script.src = 'https://s3.tradingview.com/external-embedding/embed-widget-events.js';
+      script.async = true;
+      script.text = JSON.stringify({
+        colorTheme: tvColorTheme,
+        isTransparent: true,
+        width: '100%',
+        height: '100%',
+        locale: 'es',
+        importanceFilter: importanceFilter,
+        countryFilter: Array.from(countriesSet).join(',')
+      });
+
+      widgetWrapper.appendChild(script);
+      container.appendChild(widgetWrapper);
+    }
+
+    function renderNewsSources() {
+      const grid = document.getElementById('news-sources-grid');
+      grid.innerHTML = NEWS_SOURCES.map(src => `
+        <a href="${src.url}" target="_blank" rel="noopener noreferrer" class="card-surface rounded-2xl p-5 flex flex-col justify-between gap-3 hover:translate-y-[-2px] transition-transform">
+          <div>
+            <span class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full inline-block mb-2" style="background-color: var(--accent-soft); color: var(--accent-text);">
+              ${src.tag}
+            </span>
+            <h4 class="text-sm sm:text-base font-bold flex items-center justify-between">
+              ${src.name}
+              <span style="color: var(--accent-text);">↗</span>
+            </h4>
+            <p class="text-xs mt-1.5 leading-relaxed" style="color: var(--text-secondary);">${src.desc}</p>
+          </div>
+          <div class="text-xs font-semibold pt-2 border-t" style="border-color: var(--border-subtle); color: var(--accent-text);">
+            Visitar fuente oficial →
+          </div>
+        </a>
+      `).join('');
+    }
+
+    /* ------------------------------------------------------------------------
+       8. INICIALIZACIÓN GLOBAL
+       ------------------------------------------------------------------------ */
+    window.addEventListener('DOMContentLoaded', () => {
+      renderCalendarPairFilters();
+
+      const savedTheme = localStorage.getItem('tradesuite_theme') || 'crimson';
+      setTheme(savedTheme);
+
+      const savedWorkPair = localStorage.getItem('tradesuite_work_pair') || 'USDJPY';
+      const workPairSelect = document.getElementById('session-work-pair');
+      if (workPairSelect) workPairSelect.value = savedWorkPair;
+
+      onPairChange();
+      fetchLiveRates(false);
+      convertFromPips();
+      updateSessionsUI();
+      setInterval(updateSessionsUI, 1000);
+      loadPairNewsRadar(false);
+
+      loadChecklist();
+      renderDictionary();
+      renderCandlesAtlas();
+      renderNewsSources();
+    });
+  </script>
+</body>
+</html>
